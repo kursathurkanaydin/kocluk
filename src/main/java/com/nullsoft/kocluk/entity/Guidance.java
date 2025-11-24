@@ -3,6 +3,7 @@ package com.nullsoft.kocluk.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +42,13 @@ public class Guidance {
     @Column(name = "price")
     private double price;
     //enum koy
+
+
+    @PrePersist
+    protected void onCreate() {
+        startDate = LocalDate.now();
+    }
+
 
 
     public Guidance() { }

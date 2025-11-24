@@ -1,0 +1,22 @@
+package com.nullsoft.kocluk.controller;
+
+import com.nullsoft.kocluk.dto.request.target.CreateTargetRequest;
+import com.nullsoft.kocluk.dto.response.TargetResponse;
+import com.nullsoft.kocluk.service.TargetService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/targets")
+public class TargetController {
+    private final TargetService targetService;
+
+    public TargetController(TargetService targetService) {
+        this.targetService = targetService;
+    }
+
+    @PostMapping
+    public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request) {
+        return ResponseEntity.ok(targetService.create(request));
+    }
+}

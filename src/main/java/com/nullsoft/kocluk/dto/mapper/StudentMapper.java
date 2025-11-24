@@ -29,7 +29,7 @@ public class StudentMapper {
                 student.getLastName(),
                 student.getEmail(),
                 student.getPhoneNumber(),
-                targetMapper.toDto(student.getTarget()),
+                student.getTarget() != null ? targetMapper.toDto(student.getTarget()) : null,
                 student.getDescription(),
                 student.getCreatedDate());
         return response;
