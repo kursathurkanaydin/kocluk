@@ -158,7 +158,15 @@ public abstract class BaseUser {
     }
 
     public String getFullName() {
-        return firstName + " " + lastName;}
+        return firstName + " " + lastName;
+    }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
 }

@@ -1,0 +1,58 @@
+package com.nullsoft.kocluk.dto.mapper;
+
+import com.nullsoft.kocluk.dto.request.auth.CreateUserRequest;
+import com.nullsoft.kocluk.dto.response.BaseUserResponse;
+import com.nullsoft.kocluk.entity.BaseUser;
+import com.nullsoft.kocluk.entity.Coach;
+import com.nullsoft.kocluk.entity.Role;
+import com.nullsoft.kocluk.entity.Student;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
+
+@Component
+public class BaseUserMapper {
+
+    public BaseUser toBaseUser(CreateUserRequest request) {
+        BaseUser user;
+        if (request.role() == Role.STUDENT) {
+            user = new Student();
+            user.setEmail(request.email());
+            user.setUsername(request.username());
+            user.setPhoneNumber(request.phoneNumber());
+            user.setFirstName(request.firstName());
+            user.setLastName(request.lastName());
+            user.setPassword(request.password());
+            user.setRole(request.role());
+            ((Student) user).setTarget(null);
+            return user;
+        }
+        else if (request.role() == Role.COACH) {
+            user = new Coach();
+            user.setEmail(request.email());
+            user.setUsername(request.username());
+            user.setPhoneNumber(request.phoneNumber());
+            user.setFirstName(request.firstName());
+            user.setLastName(request.lastName());
+            user.setPassword(request.password());
+            user.setRole(request.role());
+            return user;
+        }
+        else {
+            return null;
+        }
+
+    }
+
+    public BaseUserResponse toDto(BaseUser user) {
+        return new BaseUserResponse(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getPhoneNumber(),
+                user.getUsername(),
+                user.getRole().name()
+        );
+    }
+}

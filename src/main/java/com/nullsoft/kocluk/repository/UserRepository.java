@@ -17,4 +17,5 @@ public interface UserRepository extends JpaRepository<BaseUser, String> {
 
     boolean existsByUsername(String username);
 
+    String id(String id);
 }
