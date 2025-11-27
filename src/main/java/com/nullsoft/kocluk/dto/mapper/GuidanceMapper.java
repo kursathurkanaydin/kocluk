@@ -23,7 +23,8 @@ public class GuidanceMapper {
                 guidance.getStudent().getEmail(),
                 guidance.getCoach().getEmail(),
                 guidance.getPrice(),
-                guidance.getStartDate()
+                guidance.getStartDate(),
+                guidance.getStatus().name()
         );
     }
 }

@@ -10,7 +10,8 @@ public record StudentResponse (
         String phoneNumber,
         TargetResponse targetResponse,
         String description,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        StudentCoachResponse studentCoachResponse
 
 ) {
 }

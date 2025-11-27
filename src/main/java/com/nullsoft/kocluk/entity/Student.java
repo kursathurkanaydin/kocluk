@@ -15,6 +15,10 @@ public class Student extends BaseUser{
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TodoList> todoLists = new ArrayList<>();
 
+    @ManyToOne
+    @JoinColumn(name = "coach_id", referencedColumnName = "id")
+    private Coach coach;
+
     @OneToOne(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     private Target target;
 
@@ -80,4 +84,11 @@ public class Student extends BaseUser{
         this.parents = parents;
     }
 
+    public Coach getCoach() {
+        return coach;
+    }
+
+    public void setCoach(Coach coach) {
+        this.coach = coach;
+    }
 }

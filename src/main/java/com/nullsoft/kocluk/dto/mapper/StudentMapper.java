@@ -1,6 +1,7 @@
 package com.nullsoft.kocluk.dto.mapper;
 
 import com.nullsoft.kocluk.dto.request.student.UpdateStudentRequest;
+import com.nullsoft.kocluk.dto.response.StudentCoachResponse;
 import com.nullsoft.kocluk.dto.response.StudentResponse;
 import com.nullsoft.kocluk.entity.Student;
 import com.nullsoft.kocluk.entity.Target;
@@ -31,7 +32,12 @@ public class StudentMapper {
                 student.getPhoneNumber(),
                 student.getTarget() != null ? targetMapper.toDto(student.getTarget()) : null,
                 student.getDescription(),
-                student.getCreatedDate());
+                student.getCreatedDate(),
+                student.getCoach() != null ?
+                        new StudentCoachResponse(student.getCoach().getFullName(),
+                                student.getCoach().getEmail())
+                        : null
+        );
         return response;
     }
 }

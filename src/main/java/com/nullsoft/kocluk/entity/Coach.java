@@ -30,6 +30,9 @@ public class Coach extends BaseUser {
     @OneToMany(mappedBy = "coach", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Guidance> guidances = new ArrayList<>();
 
+    @OneToMany(mappedBy = "coach")
+    private List<Student> students = new ArrayList<>();
+
     @Column(name = "is_available")
     private boolean isAvailable;
 
@@ -108,5 +111,13 @@ public class Coach extends BaseUser {
 
     public void setAvailable(boolean available) {
         isAvailable = available;
+    }
+
+    public List<Student> getStudents() {
+        return students;
+    }
+
+    public void setStudents(List<Student> students) {
+        this.students = students;
     }
 }

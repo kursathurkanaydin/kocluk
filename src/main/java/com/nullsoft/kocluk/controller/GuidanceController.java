@@ -7,6 +7,8 @@ import com.nullsoft.kocluk.service.GuidanceService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @RestController
 @RequestMapping("/api/guidances")
 public class GuidanceController {
@@ -22,7 +24,29 @@ public class GuidanceController {
     }
 
     @GetMapping("/user/{email}")
-    public ResponseEntity<UserGuidanceResponse> getStudentGuidances(@PathVariable String email){
+    public ResponseEntity<UserGuidanceResponse> getUserGuidances(@PathVariable String email){
         return ResponseEntity.ok(guidanceService.getUserGuidance(email));
+    }
+
+    @GetMapping("/accept/{coachEmail}/{guidanceId}")
+    public ResponseEntity<GuidanceResponse> acceptGuidanceByCoach(@PathVariable String coachEmail,
+                                                                      @PathVariable String guidanceId) {
+        GuidanceResponse response = guidanceService.acceptGuidanceByCoach(guidanceId, coachEmail);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/cancel/{studentEmail}/{guidanceId}")
+    public ResponseEntity<GuidanceResponse> cancelGuidanceByStudent(@PathVariable String studentEmail,
+                                                                    @PathVariable String guidanceId) {
+        GuidanceResponse response = guidanceService.cancelGuidance(guidanceId, studentEmail);
+        return ResponseEntity.ok(response);
+
+    }
+
+    @GetMapping("/reject/{coachEmail}/{guidanceId}")
+    public ResponseEntity<GuidanceResponse> rejectGuidanceByCoach(@PathVariable String coachEmail,
+                                                                  @PathVariable String guidanceId) {
+        GuidanceResponse response = guidanceService.rejectGuidance(guidanceId, coachEmail);
+        return ResponseEntity.ok(response);
     }
 }
