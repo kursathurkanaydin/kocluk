@@ -1,6 +1,7 @@
 package com.nullsoft.kocluk.controller;
 
 import com.nullsoft.kocluk.dto.request.target.CreateTargetRequest;
+import com.nullsoft.kocluk.dto.request.target.UpdateTargetRequest;
 import com.nullsoft.kocluk.dto.response.TargetResponse;
 import com.nullsoft.kocluk.service.TargetService;
 import org.springframework.http.ResponseEntity;
@@ -15,8 +16,15 @@ public class TargetController {
         this.targetService = targetService;
     }
 
-    @PostMapping
-    public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request) {
-        return ResponseEntity.ok(targetService.create(request));
+    @PostMapping("/create/{studentId}")
+    public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request,
+                                                       @PathVariable String studentId
+                                                       ) {
+        return ResponseEntity.ok(targetService.create(request, studentId));
+    }
+
+    @PostMapping("/update/{studentId}")
+    public ResponseEntity<TargetResponse> updateTarget(@RequestBody UpdateTargetRequest request) {
+        return ResponseEntity.ok(targetService.update(request));
     }
 }

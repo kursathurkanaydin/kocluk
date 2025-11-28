@@ -26,11 +26,9 @@ public class TargetService {
         this.studentRepository = studentRepository;
     }
 
-    public TargetResponse create(CreateTargetRequest createTargetRequest){
+    public TargetResponse create(CreateTargetRequest createTargetRequest, String currentUserEmail){
         Target target = targetMapper.toEntity(createTargetRequest);
-        Student dbStudent = studentRepository.findStudentByEmail(createTargetRequest.studentEmail()).
-                orElseThrow(() -> new StudentNotFoundException(String.format
-                        (ErrorMessages.STUDENT_NOT_FOUND_WITH_EMAIL, createTargetRequest.studentEmail())));
+        Student dbStudent = findStudentByEmail(currentUserEmail);
         target.setStudent(dbStudent);
         Target savedTarget = targetRepository.save(target);
         return  targetMapper.toDto(savedTarget);
@@ -44,5 +42,11 @@ public class TargetService {
         Target savedTarget = targetRepository.save(dbTarget);
         return  targetMapper.toDto(savedTarget);
 
+    }
+
+    public Student findStudentByEmail(String email) {
+        return studentRepository.findStudentByEmail(email).
+                orElseThrow(() -> new StudentNotFoundException(String.format
+                        (ErrorMessages.STUDENT_NOT_FOUND_WITH_EMAIL, email)));
     }
 }

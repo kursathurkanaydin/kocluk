@@ -16,11 +16,18 @@ public class StudentMapper {
     }
 
     public void updateStudentFromRequest(UpdateStudentRequest request, Student student) {
-        student.setFirstName(request.firstName());
-        student.setLastName(request.lastName());
-        student.setEmail(request.email());
-        student.setPhoneNumber(request.phoneNumber());
-
+        if (!request.firstName().isEmpty()) {
+            student.setFirstName(request.firstName());
+        }
+        if (!request.lastName().isEmpty()) {
+            student.setLastName(request.lastName());
+        }
+        if (!request.email().isEmpty()) {
+            student.setEmail(request.email());
+        }
+        if (!request.phoneNumber().isEmpty()) {
+            student.setPhoneNumber(request.phoneNumber());
+        }
     }
 
     public StudentResponse toStudentResponseFromStudent(Student student) {
