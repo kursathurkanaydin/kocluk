@@ -7,7 +7,9 @@ import com.nullsoft.kocluk.entity.Student;
 import com.nullsoft.kocluk.exception.ErrorMessages;
 import com.nullsoft.kocluk.exception.StudentHasNoCoachException;
 import com.nullsoft.kocluk.exception.StudentNotFoundException;
+import com.nullsoft.kocluk.exception.UserAlreadyExistsException;
 import com.nullsoft.kocluk.repository.StudentRepository;
+import com.nullsoft.kocluk.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,19 +20,28 @@ import java.util.stream.Collectors;
 public class StudentService {
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
-
+    private final UserRepository userRepository;
     public StudentService(
             StudentRepository studentRepository,
-            StudentMapper studentMapper
+            StudentMapper studentMapper, UserRepository userRepository
     ){
         this.studentRepository = studentRepository;
         this.studentMapper = studentMapper;
+        this.userRepository = userRepository;
     }
 
     public StudentResponse updateStudent(String email, UpdateStudentRequest request){
-        Student student =  studentRepository.findStudentByEmail(email).
-                orElseThrow(() -> new StudentNotFoundException(String.format
-                        (ErrorMessages.STUDENT_NOT_FOUND_WITH_EMAIL, email)));
+        Student student =  findByEmail(email);
+        if (!request.phoneNumber().isEmpty() && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+            throw new UserAlreadyExistsException(String.format(
+                    ErrorMessages.USER_ALREADY_EXISTS_WITH_PHONE_NUMBER, request.phoneNumber()
+            ));
+        }
+        if (!request.email().isEmpty() && userRepository.existsByEmail(request.email())) {
+            throw new UserAlreadyExistsException(String.format(
+                    ErrorMessages.USER_ALREADY_EXISTS_WITH_EMAIL, request.email()
+            ));
+        }
         studentMapper.updateStudentFromRequest(request, student);
         Student updatedStudent = studentRepository.save(student);
         return studentMapper.toStudentResponseFromStudent(updatedStudent);
