@@ -1,6 +1,9 @@
 package com.nullsoft.kocluk.entity;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "tasks")
 public class Task {
@@ -19,6 +22,22 @@ public class Task {
     @ManyToOne
     @JoinColumn(name = "todo_list_id")
     private TodoList todoList;
+
+    @Column(name = "created_date")
+    private LocalDate createdDate;
+
+    @Column(name = "updated_date")
+    private LocalDate updatedDate;
+
+    @PrePersist
+    protected void onCreate() {
+        createdDate = LocalDate.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedDate = LocalDate.now();
+    }
 
     public Task() {}
 
@@ -57,5 +76,21 @@ public class Task {
 
     public void setTodoList(TodoList todoList) {
         this.todoList = todoList;
+    }
+
+    public LocalDate getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(LocalDate createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    public LocalDate getUpdatedDate() {
+        return updatedDate;
+    }
+
+    public void setUpdatedDate(LocalDate updatedDate) {
+        this.updatedDate = updatedDate;
     }
 }
