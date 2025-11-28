@@ -21,6 +21,9 @@ public class AuthService {
         this.baseUserMapper = baseUserMapper;
     }
 
+    public boolean isUsernameTaken(String username){
+        return userRepository.existsByUsername(username);    }
+
     public boolean isEmailTaken(String email) {
         return userRepository.existsByEmail(email);
     }
@@ -29,8 +32,6 @@ public class AuthService {
         return userRepository.existsByPhoneNumber(phoneNumber);
     }
 
-    public boolean isUsernameTaken(String username){
-        return userRepository.existsByUsername(username);    }
 
     public AuthResponse login(LoginRequest request) {
 
@@ -42,7 +43,7 @@ public class AuthService {
     }
 
     public RegisterResponse register(CreateUserRequest request) {
-        if (userRepository.existsByUsername(request.username())) {
+        if (isUsernameTaken(request.username())) {
             throw new UserAlreadyExistsException(String.format(
                     ErrorMessages.USER_ALREADY_EXISTS_WITH_USERNAME,
                     request.username()

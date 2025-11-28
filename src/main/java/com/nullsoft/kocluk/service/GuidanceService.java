@@ -12,8 +12,6 @@ import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.repository.CoachRepository;
 import com.nullsoft.kocluk.repository.GuidanceRepository;
 import com.nullsoft.kocluk.repository.StudentRepository;
-import com.nullsoft.kocluk.repository.UserRepository;
-import org.springframework.boot.jpa.autoconfigure.EntityManagerFactoryBuilderCustomizer;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,22 +22,19 @@ public class GuidanceService {
     private final GuidanceMapper guidanceMapper;
     private final StudentRepository studentRepository;
     private final CoachRepository coachRepository;
-    private final UserRepository userRepository;
 
 
     public GuidanceService(GuidanceRepository guidanceRepository, GuidanceMapper guidanceMapper,
-                           StudentRepository studentRepository, CoachRepository coachRepository, UserRepository userRepository) {
+                           StudentRepository studentRepository, CoachRepository coachRepository) {
         this.guidanceRepository = guidanceRepository;
         this.guidanceMapper = guidanceMapper;
         this.studentRepository = studentRepository;
         this.coachRepository = coachRepository;
-        this.userRepository = userRepository;
     }
 
     public GuidanceResponse create(CreateGuidanceRequest request){
         Guidance newGuidance = guidanceMapper.toEntity(request);
-        newGuidance.setStudent(studentRepository
-                .findStudentByEmail(request.studentEmail())
+        newGuidance.setStudent(studentRepository.findStudentByEmail(request.studentEmail())
                 .orElseThrow(() -> new StudentNotFoundException(ErrorMessages.STUDENT_NOT_FOUND_WITH_EMAIL)));
         newGuidance.setCoach(coachRepository.findCoachByEmail(request.coachEmail())
                 .orElseThrow(() -> new CoachNotFoundException(ErrorMessages.COACH_NOT_FOUND_WITH_EMAIL)));

@@ -7,7 +7,6 @@ import com.nullsoft.kocluk.entity.Student;
 import com.nullsoft.kocluk.exception.ErrorMessages;
 import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.repository.StudentRepository;
-import com.nullsoft.kocluk.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,8 +20,7 @@ public class StudentService {
 
     public StudentService(
             StudentRepository studentRepository,
-            StudentMapper studentMapper,
-            UserRepository userRepository
+            StudentMapper studentMapper
     ){
         this.studentRepository = studentRepository;
         this.studentMapper = studentMapper;
