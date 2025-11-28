@@ -1,4 +1,52 @@
 package com.nullsoft.kocluk.controller;
 
+import com.nullsoft.kocluk.dto.request.task.CreateTaskRequest;
+import com.nullsoft.kocluk.dto.request.task.UpdateTaskRequest;
+import com.nullsoft.kocluk.dto.response.TaskResponse;
+import com.nullsoft.kocluk.service.TargetService;
+import com.nullsoft.kocluk.service.TaskService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.WebRequestInterceptor;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/tasks")
 public class TaskController {
+    private final TaskService taskService;
+
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+
+
+    }
+
+    @PostMapping
+    public ResponseEntity<TaskResponse> addTask(@RequestBody CreateTaskRequest request) {
+        return ResponseEntity.ok(taskService.create(request));
+    }
+
+    @PostMapping("/update")
+    public ResponseEntity<TaskResponse> updateTask(@RequestBody UpdateTaskRequest request) {
+        return ResponseEntity.ok(taskService.update(request));
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<TaskResponse> getTask(@PathVariable String id) {
+        return ResponseEntity.ok(taskService.getTaskById(id));
+    }
+
+    @GetMapping("all/{email}")
+    public ResponseEntity<List<TaskResponse>> getAllByStudentEmail(@PathVariable String email) {
+        return ResponseEntity.ok(taskService.getAllTasksByStudentEmail(email));
+    }
+
+    @PutMapping("/status/{id}")
+    public ResponseEntity<TaskResponse> updateStatus(@PathVariable String id) {
+        return ResponseEntity.ok(taskService.setStatus(id));
+    }
+
+
 }
