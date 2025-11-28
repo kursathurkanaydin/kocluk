@@ -1,5 +1,7 @@
 package com.nullsoft.kocluk.dto.response;
 
+import java.util.List;
+
 public record CoachResponse (
         String id,
         String firstName,
@@ -7,6 +9,8 @@ public record CoachResponse (
         String email,
         String phoneNumber,
         String university,
-        String department
+        String department,
+        String biography,
+        List<StudentResponse> students
 ) {
 }
