@@ -7,6 +7,8 @@ import com.nullsoft.kocluk.service.TargetService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @RestController
 @RequestMapping("/api/v1/targets")
 public class TargetController {
@@ -18,9 +20,10 @@ public class TargetController {
 
     @PostMapping("/create/{studentId}")
     public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request,
-                                                       @PathVariable String studentId
+                                                       Principal principal
                                                        ) {
-        return ResponseEntity.ok(targetService.create(request, studentId));
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(targetService.create(request, currentUser));
     }
 
     @PostMapping("/update/{studentId}")

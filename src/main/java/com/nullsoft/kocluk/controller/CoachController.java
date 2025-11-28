@@ -6,6 +6,7 @@ import com.nullsoft.kocluk.service.CoachService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -26,6 +27,12 @@ public class CoachController {
     @GetMapping
     public ResponseEntity<CoachResponse> getCoach(@RequestParam String email) {
         return ResponseEntity.ok(coachService.getByEmail(email));
+    }
+
+    @GetMapping("/profile")
+    public ResponseEntity<CoachResponse> getProfile(Principal principal) {
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(coachService.getByEmail(currentUser));
     }
 
     @GetMapping("/by-department")
@@ -54,8 +61,9 @@ public class CoachController {
 
     @PostMapping("/update")
     public ResponseEntity<CoachResponse> updateCoach(
-            @RequestParam String email,
+            Principal principal,
             @RequestBody UpdateCoachRequest updateCoachRequest) {
-        return ResponseEntity.ok(coachService.update(email, updateCoachRequest));
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(coachService.update(currentUser, updateCoachRequest));
     }
 }

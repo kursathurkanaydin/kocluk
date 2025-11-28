@@ -6,12 +6,18 @@ import com.nullsoft.kocluk.entity.BaseUser;
 import com.nullsoft.kocluk.entity.Coach;
 import com.nullsoft.kocluk.entity.Role;
 import com.nullsoft.kocluk.entity.Student;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
 @Component
 public class BaseUserMapper {
+    private final PasswordEncoder passwordEncoder;
+
+    public BaseUserMapper(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public BaseUser toBaseUser(CreateUserRequest request) {
         BaseUser user;
@@ -22,7 +28,7 @@ public class BaseUserMapper {
             user.setPhoneNumber(request.phoneNumber());
             user.setFirstName(request.firstName());
             user.setLastName(request.lastName());
-            user.setPassword(request.password());
+            user.setPassword(passwordEncoder.encode(request.password()));
             user.setRole(request.role());
             ((Student) user).setTarget(null);
             return user;
@@ -34,7 +40,7 @@ public class BaseUserMapper {
             user.setPhoneNumber(request.phoneNumber());
             user.setFirstName(request.firstName());
             user.setLastName(request.lastName());
-            user.setPassword(request.password());
+            user.setPassword(passwordEncoder.encode(request.password()));
             user.setRole(request.role());
             return user;
         }

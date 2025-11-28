@@ -1,10 +1,11 @@
 package com.nullsoft.kocluk.dto.response;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 public record AuthResponse (
         String token,
         String userId,
-        LocalDateTime expiresAt
+        Date expiresAt,
+        String role
 ) {
 }

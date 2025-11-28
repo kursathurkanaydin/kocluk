@@ -7,6 +7,7 @@ import com.nullsoft.kocluk.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -30,15 +31,23 @@ public class StudentController {
         return ResponseEntity.ok(studentService.getByEmail(email));
     }
 
-    @PostMapping("/update/{email}" )
-    public ResponseEntity<StudentResponse> updateStudent(
-            @PathVariable String email,
-            @RequestBody UpdateStudentRequest request) {
-        return ResponseEntity.ok(studentService.updateStudent(email, request));
+    @GetMapping("/profile")
+    public ResponseEntity<StudentResponse> getProfile(Principal principal) {
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(studentService.getByEmail(currentUser));
     }
 
-    @GetMapping("/{studentEmail}/cancel-coach")
-    public ResponseEntity<StudentResponse> cancelCoach(@PathVariable String studentEmail){
-        return ResponseEntity.ok(studentService.cancelCoach(studentEmail));
+    @PostMapping("/update/{email}" )
+    public ResponseEntity<StudentResponse> updateStudent(
+            Principal principal,
+            @RequestBody UpdateStudentRequest request) {
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(studentService.updateStudent(currentUser, request));
+    }
+
+    @GetMapping("/cancel-coach")
+    public ResponseEntity<StudentResponse> cancelCoach(Principal principal){
+        String currentUser = principal.getName();
+        return ResponseEntity.ok(studentService.cancelCoach(currentUser));
     }
 }
