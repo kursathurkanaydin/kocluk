@@ -63,7 +63,7 @@ public class CoachMapper {
                 coach.getUniversity(),
                 coach.getDepartment(),
                 coach.getBiography(),
-                coach.getStudents().stream().map(studentMapper::toStudentResponseFromStudent).toList()
+                coach.getStudents().stream().map(studentMapper::toCoachStudentResponse).toList()
         );
 
         return response;

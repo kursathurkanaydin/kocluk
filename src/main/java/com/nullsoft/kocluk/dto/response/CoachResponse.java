@@ -11,6 +11,6 @@ public record CoachResponse (
         String university,
         String department,
         String biography,
-        List<StudentResponse> students
+        List<CoachStudentResponse> students
 ) {
 }
