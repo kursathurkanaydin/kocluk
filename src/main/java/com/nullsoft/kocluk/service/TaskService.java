@@ -2,8 +2,11 @@ package com.nullsoft.kocluk.service;
 
 import com.nullsoft.kocluk.dto.mapper.TaskMapper;
 import com.nullsoft.kocluk.dto.request.task.CreateTaskRequest;
+import com.nullsoft.kocluk.dto.request.task.UpdateTaskRequest;
 import com.nullsoft.kocluk.dto.response.TaskResponse;
+import com.nullsoft.kocluk.entity.Student;
 import com.nullsoft.kocluk.entity.Task;
+import com.nullsoft.kocluk.entity.TaskStatus;
 import com.nullsoft.kocluk.entity.TodoList;
 import com.nullsoft.kocluk.exception.ErrorMessages;
 import com.nullsoft.kocluk.exception.TaskNotFoundException;
@@ -11,7 +14,8 @@ import com.nullsoft.kocluk.exception.ToDoListNotFoundException;
 import com.nullsoft.kocluk.repository.TaskRepository;
 import com.nullsoft.kocluk.repository.ToDoListRepository;
 import org.springframework.stereotype.Service;
-
+import java.util.List;
+import java.util.stream.Collectors;
 @Service
 public class TaskService {
     private final TaskMapper taskMapper;
@@ -21,6 +25,7 @@ public class TaskService {
         this.taskMapper = taskMapper;
         this.taskRepository = taskRepository;
         this.toDoListRepository = toDoListRepository;
+
     }
 
     public TaskResponse create(CreateTaskRequest request) {
@@ -28,10 +33,39 @@ public class TaskService {
         TodoList dbToDoList = findToDoListById(request.toDoListId());
         newTask.setTodoList(dbToDoList);
         dbToDoList.getTasks().add(newTask);
-        TodoList updatedToDoList = toDoListRepository.save(dbToDoList);
         Task dbTask = taskRepository.save(newTask);
         return taskMapper.toDto(dbTask);
     }
+
+    public TaskResponse update(UpdateTaskRequest request) {
+        Task dBTask = findTaskById(request.id());
+        taskMapper.updateTaskFromRequest(request, dBTask);
+        Task savedTask = taskRepository.save(dBTask);
+        return taskMapper.toDto(savedTask);
+
+    }
+
+    public TaskResponse getTaskById(String id) {
+        return taskMapper.toDto(findTaskById(id));
+    }
+
+    public List<TaskResponse> getAllTasksByStudentEmail(String email) {
+        return taskRepository.getAllTasksByStudentEmail(email).stream().map(taskMapper::toDto).collect(Collectors.toList());
+    }
+
+    public TaskResponse setStatus(String id){
+        Task task = findTaskById(id);
+        if(task.getStatus() == TaskStatus.DONE){
+            task.setStatus(TaskStatus.PENDING);
+        }
+        else if(task.getStatus() == TaskStatus.PENDING){
+            task.setStatus(TaskStatus.DONE);
+        }
+
+        taskRepository.save(task);
+        return taskMapper.toDto(task);
+    }
+
 
     public Task findTaskById(String id) {
         return taskRepository.findById(id)

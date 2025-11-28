@@ -1,6 +1,7 @@
 package com.nullsoft.kocluk.dto.mapper;
 
 import com.nullsoft.kocluk.dto.request.task.CreateTaskRequest;
+import com.nullsoft.kocluk.dto.request.task.UpdateTaskRequest;
 import com.nullsoft.kocluk.dto.response.TaskResponse;
 import com.nullsoft.kocluk.entity.Task;
 import com.nullsoft.kocluk.entity.TaskStatus;
@@ -25,6 +26,10 @@ public class TaskMapper {
                 task.getCreatedDate(),
                 task.getUpdatedDate()
         );
+    }
+
+    public void updateTaskFromRequest(UpdateTaskRequest request, Task task) {
+        task.setDescription(request.description());
     }
 
 }
