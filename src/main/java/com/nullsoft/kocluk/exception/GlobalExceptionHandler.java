@@ -127,6 +127,41 @@ public class GlobalExceptionHandler {
                 null
         );
 
-        return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(errorDetails, HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
+
+    @ExceptionHandler(StudentAlreadyHasCoachException  .class)
+    public ResponseEntity<ErrorDetails> handleStudentAlreadyHasCoachException(
+            StudentAlreadyHasCoachException ex,
+            HttpServletRequest request) {
+
+        ErrorDetails errorDetails = new ErrorDetails(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                HttpStatus.METHOD_NOT_ALLOWED.value(),
+                HttpStatus.METHOD_NOT_ALLOWED.getReasonPhrase(),
+                null
+        );
+
+        return new ResponseEntity<>(errorDetails, HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
+    @ExceptionHandler(StudentGuidanceCreationLimitExceededException.class)
+    public ResponseEntity<ErrorDetails> handleStudentGuidanceCreationLimitExceededException(
+            StudentGuidanceCreationLimitExceededException ex,
+            HttpServletRequest request) {
+
+        ErrorDetails errorDetails = new ErrorDetails(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                request.getRequestURI(),
+                HttpStatus.METHOD_NOT_ALLOWED.value(),
+                HttpStatus.METHOD_NOT_ALLOWED.getReasonPhrase(),
+                null
+        );
+
+        return new ResponseEntity<>(errorDetails, HttpStatus.METHOD_NOT_ALLOWED);
     }
 }

@@ -34,6 +34,17 @@ public class GuidanceService {
     }
 
     public GuidanceResponse create(CreateGuidanceRequest request){
+        Student student = findStudentByEmail(request.studentEmail());
+        if (student.getCoach() != null) {
+            throw new StudentAlreadyHasCoachException(
+                    String.format(
+                            ErrorMessages.STUDENT_ALREADY_HAS_COACH_WITH_USERNAME, student.getUsername()));
+        }
+        if (guidanceRepository.findActiveGuidanceByStudentEmail(student.getEmail()).size() >= 3 ) {
+            throw new StudentGuidanceCreationLimitExceededException(String.format(
+                    ErrorMessages.STUDENT_EXCEED_CREATION_LIMIT_WITH_EMAIL, student.getEmail())
+            );
+        }
         Guidance newGuidance = guidanceMapper.toEntity(request);
         newGuidance.setStudent(studentRepository
                 .findStudentByEmail(request.studentEmail())

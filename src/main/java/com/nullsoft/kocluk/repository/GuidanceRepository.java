@@ -26,6 +26,7 @@ public interface GuidanceRepository extends JpaRepository<Guidance, String> {
     @Query("select g from Guidance g where g.student.email = :email or g.coach.email = :coachEmail")
     List<Guidance> findByStudentEmailOrCoachEmail(String email, String coachEmail);
 
-
+    @Query("select g from Guidance g where g.active = true and g.student.email = :email")
+    List<Guidance> findActiveGuidanceByStudentEmail(String email);
 
 }

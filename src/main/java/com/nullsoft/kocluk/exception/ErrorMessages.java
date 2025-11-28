@@ -14,4 +14,5 @@ public class ErrorMessages {
     public static final String GUIDANCE_NOT_ACTIVE_WITH_ID = "Guidance is not active with id %s";
     public static final String STUDENT_ALREADY_HAS_COACH_WITH_USERNAME = "Student has already coach with username %s";
     public static final String USER_NOT_FOUND_WITH_EMAIL = "User not found with email %s";
+    public static final String STUDENT_EXCEED_CREATION_LIMIT_WITH_EMAIL = "Student exceed guidance creation limit %s";
 }
