@@ -14,11 +14,9 @@ import java.util.List;
 @RequestMapping("/api/v1/students")
 public class StudentController {
     private final StudentService studentService;
-    private final CoachRepository coachRepository;
 
     public StudentController(StudentService studentService, CoachRepository coachRepository) {
         this.studentService = studentService;
-        this.coachRepository = coachRepository;
     }
 
     @GetMapping

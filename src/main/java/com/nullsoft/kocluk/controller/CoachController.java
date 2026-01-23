@@ -19,7 +19,7 @@ public class CoachController {
         this.coachService = coachService;
     }
 
-    @GetMapping("all")
+    @GetMapping("/all")
     public ResponseEntity<List<CoachResponse>> getAllCoaches() {
         return ResponseEntity.ok(coachService.getAll());
     }

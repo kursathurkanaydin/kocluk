@@ -10,6 +10,8 @@ import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.exception.UserAlreadyExistsException;
 import com.nullsoft.kocluk.repository.StudentRepository;
 import com.nullsoft.kocluk.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,6 +20,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class StudentService {
+    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
+
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
     private final UserRepository userRepository;
@@ -31,42 +35,58 @@ public class StudentService {
     }
 
     public StudentResponse updateStudent(String email, UpdateStudentRequest request){
+        logger.debug("Updating student with email: {}", email);
+
         Student student =  findByEmail(email);
-        if (!request.phoneNumber().isEmpty() && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+        if (!request.phoneNumber().isEmpty() && !request.phoneNumber().equals(student.getPhoneNumber()) && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+            logger.warn("Update failed: Phone number already exists: {}", request.phoneNumber());
             throw new UserAlreadyExistsException(String.format(
                     ErrorMessages.USER_ALREADY_EXISTS_WITH_PHONE_NUMBER, request.phoneNumber()
             ));
         }
-        if (!request.email().isEmpty() && userRepository.existsByEmail(request.email())) {
+        if (!request.email().isEmpty() && !request.email().equals(student.getEmail()) && userRepository.existsByEmail(request.email())) {
+            logger.warn("Update failed: Email already exists: {}", request.email());
             throw new UserAlreadyExistsException(String.format(
                     ErrorMessages.USER_ALREADY_EXISTS_WITH_EMAIL, request.email()
             ));
         }
         studentMapper.updateStudentFromRequest(request, student);
         Student updatedStudent = studentRepository.save(student);
+        logger.info("Student updated successfully with email: {}, id: {}", updatedStudent.getEmail(), updatedStudent.getId());
+
         return studentMapper.toStudentResponseFromStudent(updatedStudent);
     }
 
     public StudentResponse getByEmail(String email){
+        logger.debug("Fetching student with email: {}", email);
         Student student = findByEmail(email);
+        logger.debug("Student found with email: {}", email);
         return studentMapper.toStudentResponseFromStudent(student);
     }
 
     public List<StudentResponse> getAll() {
-        return studentRepository.findAll().stream()
+        logger.debug("Fetching all students");
+        List<StudentResponse> students = studentRepository.findAll().stream()
                 .map(studentMapper::toStudentResponseFromStudent)
                 .collect(Collectors.toList());
+        logger.info("Retrieved {} students", students.size());
+        return students;
     }
 
     public StudentResponse cancelCoach(String currentStudent) {
+        logger.debug("Canceling coach for student with email: {}", currentStudent);
+
         Student student = findByEmail(currentStudent);
         if (student.getCoach() == null) {
+            logger.warn("Cancel coach failed: Student has no coach with email: {}", student.getEmail());
             throw new StudentHasNoCoachException(String.format(
                     ErrorMessages.STUDENT_HAS_NOT_COACH_WITH_EMAIL,student.getEmail()
             ));
         }
         student.setCoach(null);
         Student updatedStudent = studentRepository.save(student);
+        logger.info("Coach cancelled successfully for student with email: {}", updatedStudent.getEmail());
+
         return studentMapper.toStudentResponseFromStudent(updatedStudent);
     }
 

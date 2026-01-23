@@ -12,6 +12,8 @@ import com.nullsoft.kocluk.repository.GuidanceRepository;
 import com.nullsoft.kocluk.repository.StudentRepository;
 import com.nullsoft.kocluk.repository.UserRepository;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +21,8 @@ import java.util.List;
 @Service
 @Transactional
 public class GuidanceService {
+    private static final Logger logger = LoggerFactory.getLogger(GuidanceService.class);
+
     private final GuidanceRepository guidanceRepository;
     private final GuidanceMapper guidanceMapper;
     private final StudentRepository studentRepository;
@@ -34,13 +38,17 @@ public class GuidanceService {
     }
 
     public GuidanceResponse create(CreateGuidanceRequest request){
+        logger.debug("Creating guidance request from student: {} to coach: {}", request.studentEmail(), request.coachEmail());
+
         Student student = findStudentByEmail(request.studentEmail());
         if (student.getCoach() != null) {
+            logger.warn("Guidance creation failed: Student {} already has a coach", student.getUsername());
             throw new StudentAlreadyHasCoachException(
                     String.format(
                             ErrorMessages.STUDENT_ALREADY_HAS_COACH_WITH_USERNAME, student.getUsername()));
         }
         if (guidanceRepository.findActiveGuidanceByStudentEmail(student.getEmail()).size() >= 3 ) {
+            logger.warn("Guidance creation failed: Student {} exceeded creation limit", student.getEmail());
             throw new StudentGuidanceCreationLimitExceededException(String.format(
                     ErrorMessages.STUDENT_EXCEED_CREATION_LIMIT_WITH_EMAIL, student.getEmail())
             );
@@ -54,30 +62,42 @@ public class GuidanceService {
                 .orElseThrow(() -> new CoachNotFoundException(
                         ErrorMessages.COACH_NOT_FOUND_WITH_EMAIL)));
         Guidance savedGuidance = guidanceRepository.save(newGuidance);
+        logger.info("Guidance created successfully with id: {}, student: {}, coach: {}",
+                savedGuidance.getId(), request.studentEmail(), request.coachEmail());
+
         return guidanceMapper.toDto(savedGuidance);
     }
 
     public UserGuidanceResponse  getUserGuidance(String userEmail){
+        logger.debug("Fetching guidances for user: {}", userEmail);
+
         findUserByEmail(userEmail);
         List<Guidance> guidances = guidanceRepository.findByStudentEmailOrCoachEmail(userEmail, userEmail);
         List<GuidanceResponse> guidanceResponses = guidances.stream().map(guidanceMapper::toDto).toList();
+        logger.info("Retrieved {} guidances for user: {}", guidanceResponses.size(), userEmail);
+
         return new UserGuidanceResponse(userEmail, guidanceResponses);
     }
 
     public GuidanceResponse acceptGuidanceByCoach(String guidanceId, String currentUserEmail) {
+        logger.debug("Coach {} attempting to accept guidance with id: {}", currentUserEmail, guidanceId);
+
         Coach coach = findCoachByEmail(currentUserEmail);
         Guidance dbGuidance = findGuidanceById(guidanceId);
         if (dbGuidance.getCoach() != coach) {
+            logger.warn("Accept guidance failed: Coach {} is not authorized for guidance {}", coach.getUsername(), guidanceId);
             throw new NotAuthorizedException(
                     String.format(
                             ErrorMessages.COACH_CANNOT_CONFIRM_GUIDANCE_WITH_ID, coach.getUsername(), guidanceId));
         }
         if (!dbGuidance.isActive()) {
+            logger.warn("Accept guidance failed: Guidance {} is not active", guidanceId);
             throw new GuidanceNotActiveException(
                     String.format(
                             ErrorMessages.GUIDANCE_NOT_ACTIVE_WITH_ID, guidanceId));
         }
         if (dbGuidance.getStudent().getCoach() != null) {
+            logger.warn("Accept guidance failed: Student {} already has a coach", dbGuidance.getStudent().getUsername());
             throw new StudentAlreadyHasCoachException(
                     String.format(
                             ErrorMessages.STUDENT_ALREADY_HAS_COACH_WITH_USERNAME, dbGuidance.getStudent().getUsername()));
@@ -95,18 +115,25 @@ public class GuidanceService {
         coachRepository.save(coach);
         studentRepository.save(student);
         Guidance updatedGuidance = guidanceRepository.save(dbGuidance);
+        logger.info("Guidance {} accepted successfully by coach {}, student {} assigned to coach",
+                guidanceId, coach.getEmail(), student.getEmail());
+
         return guidanceMapper.toDto(updatedGuidance);
     }
 
     public GuidanceResponse rejectGuidance(String guidanceId, String currentUserEmail) {
+        logger.debug("Coach {} attempting to reject guidance with id: {}", currentUserEmail, guidanceId);
+
         Coach coach = findCoachByEmail(currentUserEmail);
         Guidance dbGuidance = findGuidanceById(guidanceId);
         if (dbGuidance.getCoach() != coach) {
+            logger.warn("Reject guidance failed: Coach {} is not authorized for guidance {}", coach.getUsername(), guidanceId);
             throw new NotAuthorizedException(
                     String.format(
                             ErrorMessages.COACH_CANNOT_CONFIRM_GUIDANCE_WITH_ID, coach.getUsername(), guidanceId));
         }
         if (!dbGuidance.isActive()) {
+            logger.warn("Reject guidance failed: Guidance {} is not active", guidanceId);
             throw new GuidanceNotActiveException(
                     String.format(
                             ErrorMessages.GUIDANCE_NOT_ACTIVE_WITH_ID, guidanceId));
@@ -114,18 +141,24 @@ public class GuidanceService {
         dbGuidance.setStatus(GuidanceStatus.REJECTED);
         dbGuidance.setActive(false);
         Guidance updatedGuidance = guidanceRepository.save(dbGuidance);
+        logger.info("Guidance {} rejected successfully by coach {}", guidanceId, coach.getEmail());
+
         return guidanceMapper.toDto(updatedGuidance);
     }
 
     public GuidanceResponse cancelGuidance(String guidanceId, String currentUserEmail) {
+        logger.debug("Student {} attempting to cancel guidance with id: {}", currentUserEmail, guidanceId);
+
         Student student = findStudentByEmail(currentUserEmail);
         Guidance dbGuidance = findGuidanceById(guidanceId);
         if (dbGuidance.getStudent() != student) {
+            logger.warn("Cancel guidance failed: Student {} is not authorized for guidance {}", student.getUsername(), guidanceId);
             throw new NotAuthorizedException(
                     String.format(
                             "User with username %s cannot cancel guidance with id %s", student.getUsername(), guidanceId));
         }
         if (!dbGuidance.isActive()) {
+            logger.warn("Cancel guidance failed: Guidance {} is not active", guidanceId);
             throw new GuidanceNotActiveException(
                     String.format(
                             ErrorMessages.GUIDANCE_NOT_ACTIVE_WITH_ID, guidanceId));
@@ -133,6 +166,8 @@ public class GuidanceService {
         dbGuidance.setStatus(GuidanceStatus.CANCELLED);
         dbGuidance.setActive(false);
         Guidance updatedGuidance = guidanceRepository.save(dbGuidance);
+        logger.info("Guidance {} cancelled successfully by student {}", guidanceId, student.getEmail());
+
         return guidanceMapper.toDto(updatedGuidance);
     }
 

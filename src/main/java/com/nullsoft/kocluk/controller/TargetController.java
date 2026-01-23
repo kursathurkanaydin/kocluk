@@ -18,7 +18,7 @@ public class TargetController {
         this.targetService = targetService;
     }
 
-    @PostMapping("/create/{studentId}")
+    @PostMapping("/create")
     public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request,
                                                        Principal principal
                                                        ) {
@@ -26,7 +26,7 @@ public class TargetController {
         return ResponseEntity.ok(targetService.create(request, currentUser));
     }
 
-    @PostMapping("/update/{studentId}")
+    @PostMapping("/update")
     public ResponseEntity<TargetResponse> updateTarget(@RequestBody UpdateTargetRequest request) {
         return ResponseEntity.ok(targetService.update(request));
     }

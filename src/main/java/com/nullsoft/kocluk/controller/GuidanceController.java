@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 
 @RestController
-@RequestMapping("/api/guidances")
+@RequestMapping("/api/v1/guidances")
 public class GuidanceController {
     private final GuidanceService guidanceService;
 
@@ -23,9 +23,10 @@ public class GuidanceController {
         return ResponseEntity.ok(guidanceService.create(request));
     }
 
-    @GetMapping("/user/{email}")
-    public ResponseEntity<UserGuidanceResponse> getUserGuidances(@PathVariable String email){
-        return ResponseEntity.ok(guidanceService.getUserGuidance(email));
+    @GetMapping("/user")
+    public ResponseEntity<UserGuidanceResponse> getUserGuidances(Principal principal){
+        String currUser = principal.getName();
+        return ResponseEntity.ok(guidanceService.getUserGuidance(currUser));
     }
 
     @GetMapping("/accept/{coachEmail}/{guidanceId}")

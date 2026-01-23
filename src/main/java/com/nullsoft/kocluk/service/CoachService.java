@@ -12,6 +12,8 @@ import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.exception.UserAlreadyExistsException;
 import com.nullsoft.kocluk.repository.CoachRepository;
 import com.nullsoft.kocluk.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +24,8 @@ import static com.nullsoft.kocluk.exception.ErrorMessages.USER_ALREADY_EXISTS_WI
 
 @Service
 public class CoachService {
+    private static final Logger logger = LoggerFactory.getLogger(CoachService.class);
+
     private final CoachRepository coachRepository;
     private final UserRepository userRepository;
     private final CoachMapper coachMapper;
@@ -43,16 +47,23 @@ public class CoachService {
     }
 
     public CoachResponse update (String email, UpdateCoachRequest request) {
-        if (!request.email().isEmpty() && userRepository.existsByEmail(request.email())) {
+        logger.debug("Updating coach with email: {}", email);
+
+        Coach coachDb =  findCoachByEmail(email);
+        if (!request.email().isEmpty() && !request.email().equals(email) && userRepository.existsByEmail(request.email())) {
+            logger.warn("Update failed: Email already exists: {}", request.email());
             throw new UserAlreadyExistsException(String.format(USER_ALREADY_EXISTS_WITH_EMAIL, request.email()));
         }
-        if (!request.phoneNumber().isEmpty() && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+        if (!request.phoneNumber().isEmpty() && !request.phoneNumber().equals(coachDb.getPhoneNumber()) && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+            logger.warn("Update failed: Phone number already exists: {}", request.phoneNumber());
             throw new UserAlreadyExistsException(String.format(USER_ALREADY_EXISTS_WITH_PHONE_NUMBER, request.phoneNumber()));
         }
 
-        Coach coachDb =  findCoachByEmail(email);
+
         coachMapper.updateCoachFromRequest(request, coachDb);
         Coach coach = coachRepository.save(coachDb);
+        logger.info("Coach updated successfully with email: {}, id: {}", coach.getEmail(), coach.getId());
+
         return coachMapper.toCoachResponseFromCoach(coach);
 
 
@@ -65,22 +76,34 @@ public class CoachService {
     }
 
     public CoachResponse getByEmail(String email){
+        logger.debug("Fetching coach with email: {}", email);
+
         Coach coach = coachRepository.findCoachByEmail(email).
-                orElseThrow(() -> new CoachNotFoundException(String.format
-                        (ErrorMessages.COACH_NOT_FOUND_WITH_EMAIL, email)));
+                orElseThrow(() -> {
+                    logger.warn("Coach not found with email: {}", email);
+                    return new CoachNotFoundException(String.format
+                            (ErrorMessages.COACH_NOT_FOUND_WITH_EMAIL, email));
+                });
+        logger.debug("Coach found with email: {}", email);
         return coachMapper.toCoachResponseFromCoach(coach);
     }
 
     public List<CoachResponse> getAll() {
-        return coachRepository.findAll().stream()
+        logger.debug("Fetching all coaches");
+        List<CoachResponse> coaches = coachRepository.findAll().stream()
                 .map(coachMapper::toCoachResponseFromCoach)
                 .collect(Collectors.toList());
+        logger.info("Retrieved {} coaches", coaches.size());
+        return coaches;
     }
 
     public List<CoachResponse> getByDepartment(String department) {
-        return coachRepository.findByDepartment(department).stream()
+        logger.debug("Fetching coaches by department: {}", department);
+        List<CoachResponse> coaches = coachRepository.findByDepartment(department).stream()
                 .map(coachMapper::toCoachResponseFromCoach)
                 .collect(Collectors.toList());
+        logger.info("Retrieved {} coaches from department: {}", coaches.size(), department);
+        return coaches;
     }
 
     public List<CoachResponse> getByUniversity(String university) {
