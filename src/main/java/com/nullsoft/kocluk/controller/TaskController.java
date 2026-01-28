@@ -3,6 +3,7 @@ package com.nullsoft.kocluk.controller;
 import com.nullsoft.kocluk.dto.request.task.CreateTaskRequest;
 import com.nullsoft.kocluk.dto.request.task.UpdateTaskRequest;
 import com.nullsoft.kocluk.dto.response.TaskResponse;
+import com.nullsoft.kocluk.entity.Task;
 import com.nullsoft.kocluk.service.TargetService;
 import com.nullsoft.kocluk.service.TaskService;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,6 @@ import java.util.List;
 @RequestMapping("/api/v1/tasks")
 public class TaskController {
     private final TaskService taskService;
-
 
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
@@ -44,6 +44,7 @@ public class TaskController {
     }
 
     @GetMapping("all/{email}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<TaskResponse>> getAllByStudentEmail(@PathVariable String email) {
         return ResponseEntity.ok(taskService.getAllTasksByStudentEmail(email));
     }

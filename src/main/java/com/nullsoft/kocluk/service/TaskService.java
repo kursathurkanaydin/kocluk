@@ -9,8 +9,10 @@ import com.nullsoft.kocluk.entity.Task;
 import com.nullsoft.kocluk.entity.TaskStatus;
 import com.nullsoft.kocluk.entity.TodoList;
 import com.nullsoft.kocluk.exception.ErrorMessages;
+import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.exception.TaskNotFoundException;
 import com.nullsoft.kocluk.exception.ToDoListNotFoundException;
+import com.nullsoft.kocluk.repository.StudentRepository;
 import com.nullsoft.kocluk.repository.TaskRepository;
 import com.nullsoft.kocluk.repository.ToDoListRepository;
 import org.springframework.stereotype.Service;
@@ -21,11 +23,14 @@ public class TaskService {
     private final TaskMapper taskMapper;
     private final TaskRepository taskRepository;
     private final ToDoListRepository toDoListRepository;
-    public TaskService(TaskMapper taskMapper, TaskRepository taskRepository, ToDoListRepository toDoListRepository) {
+    private final StudentRepository studentRepository;
+
+    public TaskService(TaskMapper taskMapper, TaskRepository taskRepository, ToDoListRepository toDoListRepository, StudentRepository studentRepository) {
         this.taskMapper = taskMapper;
         this.taskRepository = taskRepository;
         this.toDoListRepository = toDoListRepository;
 
+        this.studentRepository = studentRepository;
     }
 
     public TaskResponse create(CreateTaskRequest request) {
@@ -53,12 +58,11 @@ public class TaskService {
         return taskRepository.getAllTasksByStudentEmail(email).stream().map(taskMapper::toDto).collect(Collectors.toList());
     }
 
-    public TaskResponse setStatus(String id){
+    public TaskResponse setStatus(String id) {
         Task task = findTaskById(id);
-        if(task.getStatus() == TaskStatus.DONE){
+        if (task.getStatus() == TaskStatus.DONE) {
             task.setStatus(TaskStatus.PENDING);
-        }
-        else if(task.getStatus() == TaskStatus.PENDING){
+        } else if (task.getStatus() == TaskStatus.PENDING) {
             task.setStatus(TaskStatus.DONE);
         }
 
@@ -85,3 +89,4 @@ public class TaskService {
                 ));
     }
 }
+
