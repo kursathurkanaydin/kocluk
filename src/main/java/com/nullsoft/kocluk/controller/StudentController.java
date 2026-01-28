@@ -19,15 +19,15 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<StudentResponse>> getAllStudents() {
-        return ResponseEntity.ok(studentService.getAll());
-    }
-
-    @GetMapping("/{email}")
-    public ResponseEntity<StudentResponse> getStudentByEmail(@PathVariable String email) {
-        return ResponseEntity.ok(studentService.getByEmail(email));
-    }
+//    @GetMapping
+//    public ResponseEntity<List<StudentResponse>> getAllStudents() {
+//        return ResponseEntity.ok(studentService.getAll());
+//    }
+//
+//    @GetMapping("/{email}")
+//    public ResponseEntity<StudentResponse> getStudentByEmail(@PathVariable String email) {
+//        return ResponseEntity.ok(studentService.getByEmail(email));
+//    }
 
     @GetMapping("/profile")
     public ResponseEntity<StudentResponse> getProfile(Principal principal) {

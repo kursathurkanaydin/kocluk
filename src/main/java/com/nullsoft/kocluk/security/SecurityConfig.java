@@ -40,6 +40,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(request ->
                         request
                                 .requestMatchers("/api/v1/auth/**").permitAll()
+                                .requestMatchers("/api/v1/students/").hasAuthority("STUDENT")
                                 .requestMatchers(
                                         "/swagger-ui/**",
                                         "/v3/api-docs/**"
@@ -68,20 +69,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-
-        // React'in çalıştığı portlar (3000 veya 5173)
         configuration.setAllowedOrigins(List.of("http://localhost:3000", "http://localhost:5173"));
-
-        // İzin verilen metodlar (OPTIONS çok önemli!)
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-
-        // Token göndermemize izin veren header ayarı
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-
         configuration.setAllowCredentials(true);
-
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // Tüm endpointler için bu ayarı uygula
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

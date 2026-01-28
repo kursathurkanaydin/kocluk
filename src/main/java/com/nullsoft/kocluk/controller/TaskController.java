@@ -6,9 +6,11 @@ import com.nullsoft.kocluk.dto.response.TaskResponse;
 import com.nullsoft.kocluk.service.TargetService;
 import com.nullsoft.kocluk.service.TaskService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.WebRequestInterceptor;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -19,10 +21,7 @@ public class TaskController {
 
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
-
-
     }
-
     @PostMapping
     public ResponseEntity<TaskResponse> addTask(@RequestBody CreateTaskRequest request) {
         return ResponseEntity.ok(taskService.create(request));
@@ -36,6 +35,12 @@ public class TaskController {
     @GetMapping("{id}")
     public ResponseEntity<TaskResponse> getTask(@PathVariable String id) {
         return ResponseEntity.ok(taskService.getTaskById(id));
+    }
+
+    @GetMapping("/tasks)")
+    @PreAuthorize("hasRole('STUENT')")
+    public ResponseEntity<List<TaskResponse>> getAllTasksOfCurrentStudent(Principal principal) {
+        return ResponseEntity.ok(taskService.getAllTasksByStudentEmail(principal.getName()));
     }
 
     @GetMapping("all/{email}")
