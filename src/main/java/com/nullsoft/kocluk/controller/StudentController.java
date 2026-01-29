@@ -5,6 +5,7 @@ import com.nullsoft.kocluk.dto.response.StudentResponse;
 import com.nullsoft.kocluk.repository.CoachRepository;
 import com.nullsoft.kocluk.service.StudentService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -19,17 +20,7 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-//    @GetMapping
-//    public ResponseEntity<List<StudentResponse>> getAllStudents() {
-//        return ResponseEntity.ok(studentService.getAll());
-//    }
-//
-//    @GetMapping("/{email}")
-//    public ResponseEntity<StudentResponse> getStudentByEmail(@PathVariable String email) {
-//        return ResponseEntity.ok(studentService.getByEmail(email));
-//    }
-
-    @GetMapping("/profile")
+    @GetMapping("/me")
     public ResponseEntity<StudentResponse> getProfile(Principal principal) {
         String currentUser = principal.getName();
         return ResponseEntity.ok(studentService.getByEmail(currentUser));

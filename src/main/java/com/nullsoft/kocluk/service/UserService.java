@@ -32,4 +32,13 @@ public class UserService {
     }
 
 
+    public Long getUserCount() {
+        return userRepository.count();
+    }
+
+    public List<BaseUserResponse> getLastRegisteredUsers(int limit) {
+        return userRepository.findTopByOrderByCreatedDateDesc(limit).stream()
+                .map(baseUserMapper::toDto)
+                .toList();
+    }
 }

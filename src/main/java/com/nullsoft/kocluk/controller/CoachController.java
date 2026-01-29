@@ -4,6 +4,9 @@ import com.nullsoft.kocluk.dto.request.coach.UpdateCoachRequest;
 import com.nullsoft.kocluk.dto.response.CoachResponse;
 import com.nullsoft.kocluk.service.CoachService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -19,7 +22,7 @@ public class CoachController {
         this.coachService = coachService;
     }
 
-    @GetMapping("/all")
+    @GetMapping
     public ResponseEntity<List<CoachResponse>> getAllCoaches() {
         return ResponseEntity.ok(coachService.getAll());
     }
@@ -29,7 +32,8 @@ public class CoachController {
         return ResponseEntity.ok(coachService.getByEmail(email));
     }
 
-    @GetMapping("/profile")
+    @GetMapping("/me")
+    @PreAuthorize("hasAuthority('COACH')")
     public ResponseEntity<CoachResponse> getProfile(Principal principal) {
         String currentUser = principal.getName();
         return ResponseEntity.ok(coachService.getByEmail(currentUser));
@@ -59,7 +63,8 @@ public class CoachController {
         return ResponseEntity.ok(coachService.getByLastName(lastName));
     }
 
-    @PostMapping("/update")
+    @PutMapping("/update")
+    @PreAuthorize("hasAuthority('COACH')")
     public ResponseEntity<CoachResponse> updateCoach(
             Principal principal,
             @RequestBody UpdateCoachRequest updateCoachRequest) {

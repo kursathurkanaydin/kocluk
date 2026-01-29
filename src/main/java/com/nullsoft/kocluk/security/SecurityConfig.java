@@ -41,6 +41,7 @@ public class SecurityConfig {
                         request
                                 .requestMatchers("/api/v1/auth/**").permitAll()
                                 .requestMatchers("/api/v1/students/").hasAuthority("STUDENT")
+                                .requestMatchers(("/api/v1/admin")).hasAuthority("COACH")
                                 .requestMatchers(
                                         "/swagger-ui/**",
                                         "/v3/api-docs/**"

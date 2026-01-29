@@ -97,4 +97,42 @@ public class StudentService {
     }
 
 
+    public Long getStudentCount() {
+        return studentRepository.count();
+    }
+
+    public List<StudentResponse> getStudentsWithoutCoach() {
+        logger.debug("Fetching students without coach");
+        List<StudentResponse> students = studentRepository.findByCoachIsNull().stream()
+                .map(studentMapper::toStudentResponseFromStudent)
+                .collect(Collectors.toList());
+        logger.info("Retrieved {} students without coach", students.size());
+        return students;
+    }
+
+    public List<StudentResponse> getStudentsWithCoach() {
+        logger.debug("Fetching students with coach");
+        List<StudentResponse> students = studentRepository.findAll().stream()
+                .filter(student -> student.getCoach() != null)
+                .map(studentMapper::toStudentResponseFromStudent)
+                .collect(Collectors.toList());
+        logger.info("Retrieved {} students with coach", students.size());
+        return students;
+    }
+
+    public List<StudentResponse> getRecentlyRegisteredStudents(int limit) {
+        logger.debug("Fetching recently registered students with limit: {}", limit);
+        List<Student> recentStudents = studentRepository.findTopByOrderByCreatedDateDesc(limit);
+        List<StudentResponse> students = recentStudents.stream()
+                .map(studentMapper::toStudentResponseFromStudent)
+                .collect(Collectors.toList());
+        logger.info("Retrieved {} recently registered students", students.size());
+        return students;
+    }
+
+    public void deleteStudent(String studentId) {
+        logger.debug("Deleting student with id: {}", studentId);
+        studentRepository.deleteById(studentId);
+        logger.info("Student deleted successfully with id: {}", studentId);
+    }
 }
