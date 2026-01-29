@@ -27,7 +27,7 @@ public class CoachController {
         return ResponseEntity.ok(coachService.getAll());
     }
 
-    @GetMapping
+    @GetMapping(params = "email")
     public ResponseEntity<CoachResponse> getCoach(@RequestParam String email) {
         return ResponseEntity.ok(coachService.getByEmail(email));
     }
@@ -39,29 +39,42 @@ public class CoachController {
         return ResponseEntity.ok(coachService.getByEmail(currentUser));
     }
 
-    @GetMapping("/by-department")
-    public ResponseEntity<List<CoachResponse>> getCoachesByDepartment(
-            @RequestParam String department) {
-        return ResponseEntity.ok(coachService.getByDepartment(department));
+    @GetMapping("/search")
+    public ResponseEntity<List<CoachResponse>> searchCoaches(
+            @RequestParam(required = false) String department,
+            @RequestParam(required = false) String university,
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName) {
+
+        // Tek satırda işlem bitti
+        return ResponseEntity.ok(coachService.search(department, university, firstName, lastName));
     }
 
-    @GetMapping("/by-university")
-    public ResponseEntity<List<CoachResponse>> getCoachesByUniversity(
-            @RequestParam String university) {
-        return ResponseEntity.ok(coachService.getByUniversity(university));
-    }
 
-    @GetMapping("/by-firstname")
-    public ResponseEntity<List<CoachResponse>> getCoachesByFirstName(
-            @RequestParam String firstName) {
-        return ResponseEntity.ok(coachService.getByFirstName(firstName));
-    }
-
-    @GetMapping("/by-lastname")
-    public ResponseEntity<List<CoachResponse>> getCoachesByLastName(
-            @RequestParam String lastName) {
-        return ResponseEntity.ok(coachService.getByLastName(lastName));
-    }
+    //old search version
+//    @GetMapping("/by-department")
+//    public ResponseEntity<List<CoachResponse>> getCoachesByDepartment(
+//            @RequestParam String department) {
+//        return ResponseEntity.ok(coachService.getByDepartment(department));
+//    }
+//
+//    @GetMapping("/by-university")
+//    public ResponseEntity<List<CoachResponse>> getCoachesByUniversity(
+//            @RequestParam String university) {
+//        return ResponseEntity.ok(coachService.getByUniversity(university));
+//    }
+//
+//    @GetMapping("/by-firstname")
+//    public ResponseEntity<List<CoachResponse>> getCoachesByFirstName(
+//            @RequestParam String firstName) {
+//        return ResponseEntity.ok(coachService.getByFirstName(firstName));
+//    }
+//
+//    @GetMapping("/by-lastname")
+//    public ResponseEntity<List<CoachResponse>> getCoachesByLastName(
+//            @RequestParam String lastName) {
+//        return ResponseEntity.ok(coachService.getByLastName(lastName));
+//    }
 
     @PutMapping("/update")
     @PreAuthorize("hasAuthority('COACH')")

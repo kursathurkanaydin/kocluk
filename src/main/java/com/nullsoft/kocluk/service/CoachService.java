@@ -124,4 +124,13 @@ public class CoachService {
                 .collect(Collectors.toList());
     }
 
+    public List<CoachResponse> search(String department, String university, String firstName, String lastName) {
+
+        List<Coach> coaches = coachRepository.searchCoaches(department, university, firstName, lastName);
+
+        return coaches.stream()
+                .map(coachMapper::toCoachResponseFromCoach)
+                .collect(Collectors.toList());
+    }
+
 }
