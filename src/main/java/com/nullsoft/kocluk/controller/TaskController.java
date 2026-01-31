@@ -27,9 +27,9 @@ public class TaskController {
         return ResponseEntity.ok(taskService.create(request));
     }
 
-    @PostMapping("/update")
-    public ResponseEntity<TaskResponse> updateTask(@RequestBody UpdateTaskRequest request) {
-        return ResponseEntity.ok(taskService.update(request));
+    @PostMapping("/update/{id}")
+    public ResponseEntity<TaskResponse> updateTask(@RequestBody UpdateTaskRequest request, @PathVariable String id) {
+        return ResponseEntity.ok(taskService.update(request,id));
     }
 
     @GetMapping("{id}")

@@ -43,10 +43,6 @@ public class CoachMapper {
             coach.setPrice(request.price());
         }
 
-        if (request.rate() != 0) {
-            coach.setRate(request.rate());
-        }
-
         if (request.biography() != null) {
             coach.setBiography(request.biography());
         }
@@ -58,6 +54,7 @@ public class CoachMapper {
                 coach.getId(),
                 coach.getFirstName(),
                 coach.getLastName(),
+                coach.getRate(),
                 coach.getEmail(),
                 coach.getPhoneNumber(),
                 coach.getUniversity(),

@@ -6,6 +6,7 @@ public record CoachResponse (
         String id,
         String firstName,
         String lastName,
+        double rank,
         String email,
         String phoneNumber,
         String university,

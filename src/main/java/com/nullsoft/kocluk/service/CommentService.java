@@ -13,6 +13,7 @@ import com.nullsoft.kocluk.repository.CoachRepository;
 import com.nullsoft.kocluk.repository.CommentRepository;
 import com.nullsoft.kocluk.repository.GuidanceRepository;
 import com.nullsoft.kocluk.repository.StudentRepository;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -38,6 +39,7 @@ public class CommentService {
         this.commentMapper = commentMapper;
     }
 
+    @Transactional
     public CommentResponse createComment(CreateCommentRequest request, String senderEmail) {
         logger.debug("Creating comment request from student: {} to coach: {}", senderEmail, request.coachEmail());
         Student student = findStudentByEmail(senderEmail);
@@ -54,9 +56,11 @@ public class CommentService {
         Comment savedComment = commentRepository.save(comment);
         logger.info("Comment created successfully with id: {}, student: {}, coach: {}",
                 savedComment.getId(), senderEmail, request.coachEmail());
+        updateCoachRankings(request.coachEmail());
         return commentMapper.toResponse(savedComment);
     }
 
+    @Transactional
     public CommentResponse updateComment(String commentId, UpdateCommentRequest request, String senderEmail) {
         Comment comment = findCommentById(commentId);
         if(comment.getSender() == null || !comment.getSender().getEmail().equals(senderEmail)) {
@@ -66,11 +70,32 @@ public class CommentService {
 
         commentMapper.update(comment, request);
         Comment updatedComment = commentRepository.save(comment);
+        updateCoachRankings(comment.getCoach().getEmail());
         logger.info("Comment updated successfully with id: {}, student: {}, coach: {}",
                 updatedComment.getId(), senderEmail, comment.getCoach().getEmail());
+
         return commentMapper.toResponse(updatedComment);
     }
 
+
+    @Transactional
+    public void updateCoachRankings(String coachEmail) {
+        Coach coach = findCoachByEmail(coachEmail);
+
+        Double avg = commentRepository.findAverageRatingByCoachEmail(coachEmail);
+
+        double finalRate = avg == null
+                ? 0.0
+                : Math.round(avg * 10.0) / 10.0;
+
+        coach.setRate(finalRate);
+        coachRepository.save(coach);
+
+        logger.info("Coach {} ratings updated to {}", coachEmail, finalRate);
+    }
+
+
+    @Transactional
     public void deleteOwnComment(String commentId, String senderEmail) {
         Comment comment = findCommentById(commentId);
         if(comment.getSender() == null || !comment.getSender().getEmail().equals(senderEmail)) {
@@ -79,13 +104,16 @@ public class CommentService {
         }
 
         commentRepository.delete(comment);
+        updateCoachRankings(comment.getCoach().getEmail());
         logger.info("Comment deleted successfully with id: {}, student: {}, coach: {}",
                 comment.getId(),senderEmail, comment.getCoach().getEmail());
     }
 
+    @Transactional
     public void deleteCommentById(String commentId) {
         Comment comment = findCommentById(commentId);
         commentRepository.delete(comment);
+        updateCoachRankings(comment.getCoach().getEmail());
         logger.info("Comment deleted successfully with id: {}", comment.getId());
     }
 
