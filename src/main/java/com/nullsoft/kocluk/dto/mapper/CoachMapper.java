@@ -58,6 +58,7 @@ public class CoachMapper {
                 coach.getId(),
                 coach.getFirstName(),
                 coach.getLastName(),
+                coach.getRate(),
                 coach.getEmail(),
                 coach.getPhoneNumber(),
                 coach.getUniversity(),

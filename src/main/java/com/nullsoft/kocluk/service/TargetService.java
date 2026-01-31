@@ -42,14 +42,14 @@ public class TargetService {
         return  targetMapper.toDto(savedTarget);
     }
 
-    public TargetResponse update(UpdateTargetRequest updateTargetRequest){
-        logger.debug("Updating target with id: {}", updateTargetRequest.id());
+    public TargetResponse update(UpdateTargetRequest updateTargetRequest, String id){
+        logger.debug("Updating target with id: {}", id);
 
-        Target dbTarget = targetRepository.findById(updateTargetRequest.id()).
+        Target dbTarget = targetRepository.findById(id).
                 orElseThrow(() -> {
-                    logger.warn("Target not found with id: {}", updateTargetRequest.id());
+                    logger.warn("Target not found with id: {}", id);
                     return new TargetNotFoundException(String.format
-                            (ErrorMessages.TARGET_NOT_FOUND_WITH_ID, updateTargetRequest.id()));
+                            (ErrorMessages.TARGET_NOT_FOUND_WITH_ID, id));
                 });
         targetMapper.toEntityFromUpdateRequest(updateTargetRequest, dbTarget);
         Target savedTarget = targetRepository.save(dbTarget);

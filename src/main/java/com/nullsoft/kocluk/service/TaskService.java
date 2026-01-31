@@ -42,8 +42,8 @@ public class TaskService {
         return taskMapper.toDto(dbTask);
     }
 
-    public TaskResponse update(UpdateTaskRequest request) {
-        Task dBTask = findTaskById(request.id());
+    public TaskResponse update(UpdateTaskRequest request,String id) {
+        Task dBTask = findTaskById(id);
         taskMapper.updateTaskFromRequest(request, dBTask);
         Task savedTask = taskRepository.save(dBTask);
         return taskMapper.toDto(savedTask);

@@ -26,8 +26,8 @@ public class TargetController {
         return ResponseEntity.ok(targetService.create(request, currentUser));
     }
 
-    @PostMapping("/update")
-    public ResponseEntity<TargetResponse> updateTarget(@RequestBody UpdateTargetRequest request) {
-        return ResponseEntity.ok(targetService.update(request));
+    @PostMapping("/update/{id}")
+    public ResponseEntity<TargetResponse> updateTarget(@RequestBody UpdateTargetRequest request, @PathVariable String id) {
+        return ResponseEntity.ok(targetService.update(request, id));
     }
 }
