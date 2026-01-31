@@ -1,5 +1,7 @@
 package com.nullsoft.kocluk.security;
 
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.MalformedJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,6 +12,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
 
@@ -17,10 +20,11 @@ import java.io.IOException;
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final CustomUserDetailsService userDetailsService;
     private final JwtService jwtService;
-
-    public JwtAuthFilter(CustomUserDetailsService userDetailsService, JwtService jwtService) {
+    private final HandlerExceptionResolver handlerExceptionResolver;
+    public JwtAuthFilter(CustomUserDetailsService userDetailsService, JwtService jwtService, HandlerExceptionResolver handlerExceptionResolver) {
         this.userDetailsService = userDetailsService;
         this.jwtService = jwtService;
+        this.handlerExceptionResolver = handlerExceptionResolver;
     }
 
     @Override
@@ -51,9 +55,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     System.out.println("Token invalid!");
                 }
             }
-        } catch (Exception e) {
-            System.out.println("JWT Filter Error: " + e.getMessage());
-            e.printStackTrace();
+        }
+        catch (ExpiredJwtException | MalformedJwtException e) {
+            handlerExceptionResolver.resolveException(request, response, null, e);
+            return;
+        }
+        catch (Exception e) {
+            handlerExceptionResolver.resolveException(request, response, null, e);
+            return;
         }
 
         filterChain.doFilter(request, response);
