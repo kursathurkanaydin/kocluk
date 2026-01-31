@@ -19,8 +19,9 @@ public class GuidanceController {
     }
 
     @PostMapping
-    public ResponseEntity<GuidanceResponse> create(@RequestBody CreateGuidanceRequest request) {
-        return ResponseEntity.ok(guidanceService.create(request));
+    public ResponseEntity<GuidanceResponse> create(@RequestBody CreateGuidanceRequest request, Principal principal) {
+        String currUser = principal.getName();
+        return ResponseEntity.ok(guidanceService.create(currUser, request));
     }
 
     @GetMapping("/user")

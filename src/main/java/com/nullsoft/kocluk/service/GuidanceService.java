@@ -37,10 +37,10 @@ public class GuidanceService {
         this.userRepository = userRepository1;
     }
 
-    public GuidanceResponse create(CreateGuidanceRequest request){
-        logger.debug("Creating guidance request from student: {} to coach: {}", request.studentEmail(), request.coachEmail());
+    public GuidanceResponse create(String currentStudent, CreateGuidanceRequest request){
+        logger.debug("Creating guidance request from student: {} to coach: {}", currentStudent, request.coachEmail());
 
-        Student student = findStudentByEmail(request.studentEmail());
+        Student student = findStudentByEmail(currentStudent);
         if (student.getCoach() != null) {
             logger.warn("Guidance creation failed: Student {} already has a coach", student.getUsername());
             throw new StudentAlreadyHasCoachException(
@@ -55,7 +55,7 @@ public class GuidanceService {
         }
         Guidance newGuidance = guidanceMapper.toEntity(request);
         newGuidance.setStudent(studentRepository
-                .findStudentByEmail(request.studentEmail())
+                .findStudentByEmail(currentStudent)
                 .orElseThrow(() -> new StudentNotFoundException(
                         ErrorMessages.STUDENT_NOT_FOUND_WITH_EMAIL)));
         newGuidance.setCoach(coachRepository.findCoachByEmail(request.coachEmail())
@@ -63,7 +63,7 @@ public class GuidanceService {
                         ErrorMessages.COACH_NOT_FOUND_WITH_EMAIL)));
         Guidance savedGuidance = guidanceRepository.save(newGuidance);
         logger.info("Guidance created successfully with id: {}, student: {}, coach: {}",
-                savedGuidance.getId(), request.studentEmail(), request.coachEmail());
+                savedGuidance.getId(), currentStudent, request.coachEmail());
 
         return guidanceMapper.toDto(savedGuidance);
     }
