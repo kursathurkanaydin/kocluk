@@ -29,7 +29,7 @@ public class CommentController {
         return ResponseEntity.ok(commentService.createComment(request, currentUser));
     }
 
-    @PostMapping("/{commentId}")
+    @PutMapping("/{commentId}")
     @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<CommentResponse> updateComment(@Valid @RequestBody UpdateCommentRequest request, Principal principal, @PathVariable String commentId) {
         String currentUser = principal.getName();

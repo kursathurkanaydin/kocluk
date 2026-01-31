@@ -27,6 +27,7 @@ public class CommentMapper {
 
     public CommentResponse toResponse(Comment comment) {
         return new CommentResponse(
+                comment.getId(),
                 comment.getContent(),
                 comment.getRating(),
                 comment.getSender().getEmail(),
