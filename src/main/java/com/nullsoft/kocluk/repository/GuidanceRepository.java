@@ -1,6 +1,7 @@
 package com.nullsoft.kocluk.repository;
 
 import com.nullsoft.kocluk.entity.Guidance;
+import com.nullsoft.kocluk.entity.GuidanceStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -29,4 +30,9 @@ public interface GuidanceRepository extends JpaRepository<Guidance, String> {
     @Query("select g from Guidance g where g.active = true and g.student.email = :email")
     List<Guidance> findActiveGuidanceByStudentEmail(String email);
 
+    @Query("select g from Guidance g where g.student.email = :studentEmail and g.coach.email = :coachEmail and g.status = :status")
+    Guidance findGuidanceByStudentAndCoachAndStatus(String studentEmail, String coachEmail, GuidanceStatus status);
+
+    @Query("select g from Guidance g where g.student.email = :email and g.coach.email = :coachEmail and g.status = 'ACCEPTED'")
+    Guidance findAcceptedGuidanceByStudentAndCoach(String email, String coachEmail);
 }

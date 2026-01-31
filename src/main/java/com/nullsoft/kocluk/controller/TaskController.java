@@ -37,8 +37,8 @@ public class TaskController {
         return ResponseEntity.ok(taskService.getTaskById(id));
     }
 
-    @GetMapping("/tasks)")
-    @PreAuthorize("hasRole('STUENT')")
+    @GetMapping("/tasks")
+    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<List<TaskResponse>> getAllTasksOfCurrentStudent(Principal principal) {
         return ResponseEntity.ok(taskService.getAllTasksByStudentEmail(principal.getName()));
     }

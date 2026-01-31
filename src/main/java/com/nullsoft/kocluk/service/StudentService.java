@@ -3,11 +3,14 @@ package com.nullsoft.kocluk.service;
 import com.nullsoft.kocluk.dto.mapper.StudentMapper;
 import com.nullsoft.kocluk.dto.request.student.UpdateStudentRequest;
 import com.nullsoft.kocluk.dto.response.StudentResponse;
+import com.nullsoft.kocluk.entity.Guidance;
+import com.nullsoft.kocluk.entity.GuidanceStatus;
 import com.nullsoft.kocluk.entity.Student;
 import com.nullsoft.kocluk.exception.ErrorMessages;
 import com.nullsoft.kocluk.exception.StudentHasNoCoachException;
 import com.nullsoft.kocluk.exception.StudentNotFoundException;
 import com.nullsoft.kocluk.exception.UserAlreadyExistsException;
+import com.nullsoft.kocluk.repository.GuidanceRepository;
 import com.nullsoft.kocluk.repository.StudentRepository;
 import com.nullsoft.kocluk.repository.UserRepository;
 import org.slf4j.Logger;
@@ -28,13 +31,18 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
     private final UserRepository userRepository;
+    private final GuidanceRepository guidanceRepository;
+
     public StudentService(
             StudentRepository studentRepository,
-            StudentMapper studentMapper, UserRepository userRepository
+            StudentMapper studentMapper,
+            UserRepository userRepository,
+            GuidanceRepository guidanceRepository
     ){
         this.studentRepository = studentRepository;
         this.studentMapper = studentMapper;
         this.userRepository = userRepository;
+        this.guidanceRepository = guidanceRepository;
     }
 
     public StudentResponse updateStudent(String email, UpdateStudentRequest request){
@@ -86,6 +94,19 @@ public class StudentService {
                     ErrorMessages.STUDENT_HAS_NOT_COACH_WITH_EMAIL,student.getEmail()
             ));
         }
+
+        // Find and cancel the accepted guidance
+        String coachEmail = student.getCoach().getEmail();
+        Guidance acceptedGuidance = guidanceRepository.findAcceptedGuidanceByStudentAndCoach(
+                student.getEmail(), coachEmail);
+        if (acceptedGuidance != null) {
+            acceptedGuidance.setStatus(GuidanceStatus.CANCELLED);
+            guidanceRepository.save(acceptedGuidance);
+            logger.info("Guidance cancelled for student: {} and coach: {}", student.getEmail(), coachEmail);
+        } else {
+            logger.warn("No accepted guidance found for student: {} and coach: {}", student.getEmail(), coachEmail);
+        }
+
         student.setCoach(null);
         Student updatedStudent = studentRepository.save(student);
         logger.info("Coach cancelled successfully for student with email: {}", updatedStudent.getEmail());
