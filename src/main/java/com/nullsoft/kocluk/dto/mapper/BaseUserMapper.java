@@ -2,10 +2,7 @@ package com.nullsoft.kocluk.dto.mapper;
 
 import com.nullsoft.kocluk.dto.request.auth.CreateUserRequest;
 import com.nullsoft.kocluk.dto.response.BaseUserResponse;
-import com.nullsoft.kocluk.entity.BaseUser;
-import com.nullsoft.kocluk.entity.Coach;
-import com.nullsoft.kocluk.entity.Role;
-import com.nullsoft.kocluk.entity.Student;
+import com.nullsoft.kocluk.entity.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -35,6 +32,17 @@ public class BaseUserMapper {
         }
         else if (request.role() == Role.COACH) {
             user = new Coach();
+            user.setEmail(request.email());
+            user.setUsername(request.username());
+            user.setPhoneNumber(request.phoneNumber());
+            user.setFirstName(request.firstName());
+            user.setLastName(request.lastName());
+            user.setPassword(passwordEncoder.encode(request.password()));
+            user.setRole(request.role());
+            return user;
+        }
+        else if (request.role() == Role.ADMIN) {
+            user = new DefaultUser();
             user.setEmail(request.email());
             user.setUsername(request.username());
             user.setPhoneNumber(request.phoneNumber());

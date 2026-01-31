@@ -67,6 +67,7 @@ public class AdminUserController {
 
     @PostMapping("/create-admin")
     public ResponseEntity<RegisterResponse> createAdmin(@RequestBody CreateUserRequest request) {
+        System.out.println(request.email());
         RegisterResponse response = authService.register(new CreateUserRequest(
                 request.firstName(),
                 request.lastName(),
