@@ -46,7 +46,6 @@ public class CoachController {
             @RequestParam(required = false) String firstName,
             @RequestParam(required = false) String lastName) {
 
-        // Tek satırda işlem bitti
         return ResponseEntity.ok(coachService.search(department, university, firstName, lastName));
     }
 
