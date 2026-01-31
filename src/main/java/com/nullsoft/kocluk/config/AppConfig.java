@@ -1,5 +1,8 @@
 package com.nullsoft.kocluk.config;
 
+import com.nullsoft.kocluk.entity.BaseUser;
+import com.nullsoft.kocluk.entity.DefaultUser;
+import com.nullsoft.kocluk.entity.Role;
 import com.nullsoft.kocluk.repository.UserRepository;
 import com.nullsoft.kocluk.security.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
@@ -17,4 +20,21 @@ public class AppConfig {
         return new BCryptPasswordEncoder();
     }
 
+    @Bean
+    public BaseUser addAdminUser(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        if (userRepository.findBaseUserByEmail("admin@gmail.com").isEmpty()) {
+            BaseUser admin = new DefaultUser(
+                    "Admin",
+                    "User",
+                    "admin@gmail.com",
+                    "5003330000",
+                    passwordEncoder.encode("admin123!"),
+                    Role.ADMIN
+            );
+            return userRepository.save(admin);
+        }
+        else {
+            return userRepository.findBaseUserByEmail("admin@gmail.com").get();
+        }
+    }
 }

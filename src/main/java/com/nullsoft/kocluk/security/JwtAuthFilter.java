@@ -31,24 +31,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String token = null;
         String userEmail = null;
 
-        System.out.println("=== JWT Filter Debug ===");
-        System.out.println("Request URI: " + request.getRequestURI());
-        System.out.println("Auth Header: " + authHeader);
-
         try {
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 token = authHeader.substring(7);
                 userEmail = jwtService.extractUsername(token);
-                System.out.println("User Email: " + userEmail);
             }
 
             if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
-                System.out.println("User found: " + userDetails.getUsername());
-                System.out.println("Authorities: " + userDetails.getAuthorities());
-
                 if (token != null && jwtService.validateToken(token, userDetails)) {
-                    System.out.println("Token valid!");
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails,
                             null,

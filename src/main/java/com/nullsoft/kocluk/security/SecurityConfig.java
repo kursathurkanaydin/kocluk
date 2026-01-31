@@ -1,5 +1,6 @@
 package com.nullsoft.kocluk.security;
 
+import com.nullsoft.kocluk.entity.Role;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -41,7 +42,7 @@ public class SecurityConfig {
                         request
                                 .requestMatchers("/api/v1/auth/**").permitAll()
                                 .requestMatchers("/api/v1/students/").hasAuthority("STUDENT")
-                                .requestMatchers(("/api/v1/admin")).hasAuthority("COACH")
+                                .requestMatchers("/api/v1/admin/**").hasAuthority("ADMIN")
                                 .requestMatchers(
                                         "/swagger-ui/**",
                                         "/v3/api-docs/**"

@@ -18,6 +18,7 @@ public class AdminStudentController {
 
     @GetMapping
     public ResponseEntity<List<StudentResponse>> getAllStudents() {
+        System.out.println("AdminStudentController: getAllStudents called");
         List<StudentResponse> students = studentService.getAll();
         if (students.isEmpty()) {
             return ResponseEntity.noContent().build();
