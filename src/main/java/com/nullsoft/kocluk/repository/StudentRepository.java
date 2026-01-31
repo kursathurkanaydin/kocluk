@@ -1,6 +1,7 @@
 package com.nullsoft.kocluk.repository;
 
 import com.nullsoft.kocluk.entity.Student;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Collection;
@@ -16,5 +17,6 @@ public interface StudentRepository extends JpaRepository<Student, String> {
 
     List<Student> findByCoachIsNull();
 
-    List<Student> findTopByOrderByCreatedDateDesc(int limit);
+    List<Student> findTopByOrderByCreatedDateDesc();
+    List<Student> findAllByOrderByCreatedDateDesc();
 }

@@ -37,7 +37,7 @@ public class UserService {
     }
 
     public List<BaseUserResponse> getLastRegisteredUsers(int limit) {
-        return userRepository.findTopByOrderByCreatedDateDesc(limit).stream()
+        return userRepository.findAllByOrderByCreatedDateDesc(limit).stream()
                 .map(baseUserMapper::toDto)
                 .toList();
     }

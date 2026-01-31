@@ -19,5 +19,5 @@ public interface UserRepository extends JpaRepository<BaseUser, String> {
 
     boolean existsByUsername(String username);
 
-    Collection<BaseUser> findTopByOrderByCreatedDateDesc(int limit);
+    Collection<BaseUser> findAllByOrderByCreatedDateDesc(int limit);
 }

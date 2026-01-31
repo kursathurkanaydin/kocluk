@@ -12,10 +12,13 @@ import com.nullsoft.kocluk.repository.StudentRepository;
 import com.nullsoft.kocluk.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
+import static org.springframework.data.domain.Pageable.ofSize;
 
 
 @Service
@@ -122,8 +125,9 @@ public class StudentService {
 
     public List<StudentResponse> getRecentlyRegisteredStudents(int limit) {
         logger.debug("Fetching recently registered students with limit: {}", limit);
-        List<Student> recentStudents = studentRepository.findTopByOrderByCreatedDateDesc(limit);
-        List<StudentResponse> students = recentStudents.stream()
+        List<Student> recentStudents = studentRepository.findAllByOrderByCreatedDateDesc();
+        System.out.println("Total recent students found: " + recentStudents.size());
+        List<StudentResponse> students = recentStudents.stream().limit(limit)
                 .map(studentMapper::toStudentResponseFromStudent)
                 .collect(Collectors.toList());
         logger.info("Retrieved {} recently registered students", students.size());
