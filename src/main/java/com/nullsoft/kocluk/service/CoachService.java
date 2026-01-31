@@ -133,4 +133,26 @@ public class CoachService {
                 .collect(Collectors.toList());
     }
 
+    public Long getCoachCount() {
+        return coachRepository.count();
+    }
+
+    public List<CoachResponse> getRecentlyRegisteredCoaches(int limit) {
+        logger.debug("Fetching recently registered coaches with limit: {}", limit);
+        List<CoachResponse> coaches = coachRepository.findAllByOrderByCreatedDateDesc(limit).stream()
+                .map(coachMapper::toCoachResponseFromCoach)
+                .collect(Collectors.toList());
+        logger.info("Retrieved {} recently registered coaches", coaches.size());
+        return coaches;
+    }
+
+    public void deleteCoach(String coachId) {
+        logger.debug("Deleting coach with id: {}", coachId);
+        if (!coachRepository.existsById(coachId)) {
+            logger.warn("Delete failed: Coach not found with id: {}", coachId);
+            throw new CoachNotFoundException(String.format(ErrorMessages.COACH_NOT_FOUND_WITH_ID, coachId));
+        }
+        coachRepository.deleteById(coachId);
+        logger.info("Coach deleted successfully with id: {}", coachId);
+    }
 }

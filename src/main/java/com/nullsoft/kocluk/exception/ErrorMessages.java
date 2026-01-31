@@ -19,5 +19,7 @@ public class ErrorMessages {
     public static final String TASK_NOT_FOUND_WITH_ID = "Task not found with id %s";
     public static final String TODO_LIST_NOT_FOUND_WITH_ID = "ToDoList not found with id %s";
     public static final String PASSWORD_IS_WRONG = "Password is wrong";
+    public static final String COACH_NOT_FOUND_WITH_ID = "Coach not found with id %s";
+
 }
 
