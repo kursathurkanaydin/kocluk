@@ -34,11 +34,6 @@ public record UpdateCoachRequest(
         @Positive(message = "Price must be greater than 0")
         Double price,
 
-        @NotNull(message = "Rate cannot be null")
-        @Min(value = 1, message = "Rate must be at least 1")
-        @Max(value = 5, message = "Rate must be at most 5")
-        Double rate,
-
         @NotBlank(message = "Biography cannot be blank")
         @Size(max = 1000, message = "Biography cannot exceed 1000 characters")
         String biography
