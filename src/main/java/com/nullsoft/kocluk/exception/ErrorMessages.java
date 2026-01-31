@@ -18,6 +18,10 @@ public class ErrorMessages {
     public static final String STUDENT_HAS_NOT_COACH_WITH_EMAIL = "Student has no coach with email %s";
     public static final String TASK_NOT_FOUND_WITH_ID = "Task not found with id %s";
     public static final String TODO_LIST_NOT_FOUND_WITH_ID = "ToDoList not found with id %s";
+    public static final String COMMENT_NOT_FOUND_WITH_ID = "Comment not found with id %s";
+    public static final String SENDER_CANNOT_COMMENT_COACH_WITH_EMAIL = "Sender with email %s cannot comment coach with email %s";
+    public static final String SENDER_CANNOT_UPDATE_COMMENT_WITH_ID = "Sender with email %s cannot update comment with id %s";
+    public static final String SENDER_CANNOT_DELETE_COMMENT_WITH_ID = "Sender with email %s cannot delete comment with id %s";
     public static final String PASSWORD_IS_WRONG = "Password is wrong";
 }
 
