@@ -44,8 +44,8 @@ public class CommentService {
         logger.debug("Creating comment request from student: {} to coach: {}", senderEmail, request.coachEmail());
         Student student = findStudentByEmail(senderEmail);
         Coach coach = findCoachByEmail(request.coachEmail());
-        Guidance guidance = findGuidanceByStudentAndCoachEmail(senderEmail, request.coachEmail());
-        if(guidance == null) {
+//        Guidance guidance = findGuidanceByStudentAndCoachEmail(senderEmail, request.coachEmail());
+        if(!guidanceRepository.existsByStudentAndCoachEmail(senderEmail, request.coachEmail())) {
             logger.warn("Create comment failed: Student {} is not authorized to comment coach {}", coach.getUsername(), student.getUsername());
             throw new NotAuthorizedException(String.format(ErrorMessages.SENDER_CANNOT_COMMENT_COACH_WITH_EMAIL, senderEmail, request.coachEmail()));
         }

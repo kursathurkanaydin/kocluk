@@ -2,6 +2,7 @@ package com.nullsoft.kocluk.repository;
 
 import com.nullsoft.kocluk.entity.Guidance;
 import com.nullsoft.kocluk.entity.GuidanceStatus;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -35,4 +36,7 @@ public interface GuidanceRepository extends JpaRepository<Guidance, String> {
 
     @Query("select g from Guidance g where g.student.email = :email and g.coach.email = :coachEmail and g.status = 'ACCEPTED'")
     Guidance findAcceptedGuidanceByStudentAndCoach(String email, String coachEmail);
+
+    @Query("select case when count(g) > 0 then true else false end from Guidance g where g.student.email = :senderEmail and g.coach.email = :s")
+    boolean existsByStudentAndCoachEmail(String senderEmail, @NotBlank(message = "Coach email is required") String s);
 }
