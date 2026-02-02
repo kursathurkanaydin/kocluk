@@ -1,7 +1,0 @@
-package com.nullsoft.kocluk.exception;
-
-public class StudentNotFoundException extends RuntimeException {
-    public StudentNotFoundException(String message) {
-        super(message);
-    }
-}
