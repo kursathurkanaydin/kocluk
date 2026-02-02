@@ -4,6 +4,7 @@ import com.nullsoft.kocluk.dto.request.target.CreateTargetRequest;
 import com.nullsoft.kocluk.dto.request.target.UpdateTargetRequest;
 import com.nullsoft.kocluk.dto.response.TargetResponse;
 import com.nullsoft.kocluk.service.TargetService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class TargetController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<TargetResponse> createTarget(@RequestBody CreateTargetRequest request,
+    public ResponseEntity<TargetResponse> createTarget(@Valid @RequestBody CreateTargetRequest request,
                                                        Principal principal
                                                        ) {
         String currentUser = principal.getName();
@@ -27,7 +28,7 @@ public class TargetController {
     }
 
     @PostMapping("/update/{id}")
-    public ResponseEntity<TargetResponse> updateTarget(@RequestBody UpdateTargetRequest request, @PathVariable String id) {
+    public ResponseEntity<TargetResponse> updateTarget(@Valid @RequestBody UpdateTargetRequest request, @PathVariable String id) {
         return ResponseEntity.ok(targetService.update(request, id));
     }
 }

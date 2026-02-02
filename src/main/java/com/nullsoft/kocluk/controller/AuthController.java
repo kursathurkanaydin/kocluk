@@ -5,6 +5,7 @@ import com.nullsoft.kocluk.dto.request.auth.LoginRequest;
 import com.nullsoft.kocluk.dto.response.AuthResponse;
 import com.nullsoft.kocluk.dto.response.RegisterResponse;
 import com.nullsoft.kocluk.service.AuthService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,12 +22,12 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<RegisterResponse> register(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<RegisterResponse> register(@Valid @RequestBody CreateUserRequest request) {
         return ResponseEntity.ok(authService.register(request));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
     }
 }

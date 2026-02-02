@@ -3,6 +3,7 @@ package com.nullsoft.kocluk.controller;
 import com.nullsoft.kocluk.dto.request.todolist.CreateToDoListRequest;
 import com.nullsoft.kocluk.dto.response.ToDoListResponse;
 import com.nullsoft.kocluk.service.ToDoListService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,7 +31,7 @@ public class ToDoListController {
     }
 
     @PostMapping
-    public ResponseEntity<ToDoListResponse> createToDoList(@RequestBody CreateToDoListRequest createToDoListRequest){
+    public ResponseEntity<ToDoListResponse> createToDoList(@Valid @RequestBody CreateToDoListRequest createToDoListRequest){
         return ResponseEntity.ok(toDoListService.create(createToDoListRequest));
     }
 

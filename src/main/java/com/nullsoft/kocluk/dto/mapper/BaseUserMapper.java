@@ -39,6 +39,7 @@ public class BaseUserMapper {
             user.setLastName(request.lastName());
             user.setPassword(passwordEncoder.encode(request.password()));
             user.setRole(request.role());
+            ((Coach) user).setAvailable(true);
             return user;
         }
         else if (request.role() == Role.ADMIN) {

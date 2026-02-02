@@ -4,6 +4,7 @@ import com.nullsoft.kocluk.dto.request.student.UpdateStudentRequest;
 import com.nullsoft.kocluk.dto.response.StudentResponse;
 import com.nullsoft.kocluk.repository.CoachRepository;
 import com.nullsoft.kocluk.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -29,7 +30,7 @@ public class StudentController {
     @PostMapping("/update/{email}" )
     public ResponseEntity<StudentResponse> updateStudent(
             Principal principal,
-            @RequestBody UpdateStudentRequest request) {
+            @Valid @RequestBody UpdateStudentRequest request) {
         String currentUser = principal.getName();
         return ResponseEntity.ok(studentService.updateStudent(currentUser, request));
     }

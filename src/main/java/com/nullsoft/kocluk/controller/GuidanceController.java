@@ -4,6 +4,7 @@ import com.nullsoft.kocluk.dto.request.guidance.CreateGuidanceRequest;
 import com.nullsoft.kocluk.dto.response.GuidanceResponse;
 import com.nullsoft.kocluk.dto.response.UserGuidanceResponse;
 import com.nullsoft.kocluk.service.GuidanceService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class GuidanceController {
     }
 
     @PostMapping
-    public ResponseEntity<GuidanceResponse> create(@RequestBody CreateGuidanceRequest request, Principal principal) {
+    public ResponseEntity<GuidanceResponse> create(@Valid @RequestBody CreateGuidanceRequest request, Principal principal) {
         String currUser = principal.getName();
         return ResponseEntity.ok(guidanceService.create(currUser, request));
     }

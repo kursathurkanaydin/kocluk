@@ -47,6 +47,10 @@ public class CoachMapper {
             coach.setBiography(request.biography());
         }
 
+        if (request.isAvailable() != null) {
+            coach.setAvailable(request.isAvailable());
+        }
+
     }
 
     public CoachResponse toCoachResponseFromCoach(Coach coach) {
@@ -55,6 +59,8 @@ public class CoachMapper {
                 coach.getFirstName(),
                 coach.getLastName(),
                 coach.getRate(),
+                coach.getPrice(),
+                coach.isAvailable(),
                 coach.getEmail(),
                 coach.getPhoneNumber(),
                 coach.getUniversity(),

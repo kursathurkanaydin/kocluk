@@ -6,6 +6,7 @@ import com.nullsoft.kocluk.dto.response.TaskResponse;
 import com.nullsoft.kocluk.entity.Task;
 import com.nullsoft.kocluk.service.TargetService;
 import com.nullsoft.kocluk.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -23,12 +24,12 @@ public class TaskController {
         this.taskService = taskService;
     }
     @PostMapping
-    public ResponseEntity<TaskResponse> addTask(@RequestBody CreateTaskRequest request) {
+    public ResponseEntity<TaskResponse> addTask(@Valid @RequestBody CreateTaskRequest request) {
         return ResponseEntity.ok(taskService.create(request));
     }
 
     @PostMapping("/update/{id}")
-    public ResponseEntity<TaskResponse> updateTask(@RequestBody UpdateTaskRequest request, @PathVariable String id) {
+    public ResponseEntity<TaskResponse> updateTask(@Valid @RequestBody UpdateTaskRequest request, @PathVariable String id) {
         return ResponseEntity.ok(taskService.update(request,id));
     }
 

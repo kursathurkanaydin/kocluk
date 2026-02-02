@@ -3,6 +3,7 @@ package com.nullsoft.kocluk.controller;
 import com.nullsoft.kocluk.dto.request.coach.UpdateCoachRequest;
 import com.nullsoft.kocluk.dto.response.CoachResponse;
 import com.nullsoft.kocluk.service.CoachService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -79,7 +80,7 @@ public class CoachController {
     @PreAuthorize("hasAuthority('COACH')")
     public ResponseEntity<CoachResponse> updateCoach(
             Principal principal,
-            @RequestBody UpdateCoachRequest updateCoachRequest) {
+            @Valid @RequestBody UpdateCoachRequest updateCoachRequest) {
         String currentUser = principal.getName();
         return ResponseEntity.ok(coachService.update(currentUser, updateCoachRequest));
     }
