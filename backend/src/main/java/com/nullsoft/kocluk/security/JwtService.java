@@ -17,7 +17,7 @@ import java.util.function.Function;
 @Component
 public class JwtService {
 
-    public static final String SECRET = "5367566859703373367639792F423F452848284D6251655468576D5A71347437";
+    public static final String SECRET = "YOUR-SECRET-KEY";
     public static final long EXPIRATION_TIME = 1000 * 60 * 30;
 
     public String generateToken(String email) {
@@ -69,4 +69,5 @@ public class JwtService {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
+
 }
