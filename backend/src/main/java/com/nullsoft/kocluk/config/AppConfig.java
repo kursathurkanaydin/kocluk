@@ -27,8 +27,8 @@ public class AppConfig {
                     "Admin",
                     "User",
                     "admin@gmail.com",
-                    "5003330000",
-                    passwordEncoder.encode("admin123!"),
+                    "5000000000",
+                    passwordEncoder.encode("youradminpassword"),
                     Role.ADMIN
             );
             return userRepository.save(admin);
@@ -37,4 +37,5 @@ public class AppConfig {
             return userRepository.findBaseUserByEmail("admin@gmail.com").get();
         }
     }
+
 }
