@@ -708,12 +708,6 @@ Contributions are welcome! If you'd like to contribute to Kocluk, please follow 
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 👥 Team
 
 | Role | Responsibilities |
@@ -728,9 +722,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 For questions, suggestions, or support:
 
-- **Email:** support@kocluk.com (placeholder)
-- **GitHub Issues:** [Create an issue](https://github.com/yourusername/kocluk/issues)
-- **Documentation:** [Wiki](https://github.com/yourusername/kocluk/wiki)
+- **Email:** kursathurkan@gmail.com
+- **GitHub Issues:** [Create an issue](https://github.com/kursathurkanaydin/kocluk/issues)
 
 ---
 
@@ -744,10 +737,7 @@ For questions, suggestions, or support:
 ---
 
 <p align="center">
-  <br />
-  <i>🎓 Empowering students through volunteer coaching.</i>
-  <br />
   <i>📚 Building bridges between knowledge and opportunity.</i>
   <br /><br />
-  <strong>© 2026 Kocluk (Gönüllü Akademi) — Volunteer Coaching Platform</strong>
+  <strong>© 2026 KoclukCoaching Platform</strong>
 </p>
