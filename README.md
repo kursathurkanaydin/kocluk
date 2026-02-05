@@ -7,9 +7,9 @@
 <h1 align="center">🎓 Kocluk</h1>
 
 <p align="center">
-  <strong>Gönüllü Akademi - Volunteer Coaching Platform</strong>
+  <strong> Coaching Platform</strong>
   <br />
-  <i>Connecting Students with Volunteer Coaches for Educational Success</i>
+  <i>Connecting Students with Coaches for Educational Success</i>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## 🎯 Project Overview
 
-**Kocluk (Gönüllü Akademi)** is a comprehensive mentoring platform that bridges the gap between students seeking guidance and volunteer coaches willing to share their expertise. The platform enables students to connect with experienced mentors from various universities and departments, fostering an environment of collaborative learning and personal growth.
+**Kocluk** is a comprehensive mentoring platform that bridges the gap between students seeking guidance and coaches willing to share their expertise. The platform enables students to connect with experienced mentors from various universities and departments, fostering an environment of collaborative learning and personal growth.
 
 Whether you're a student looking for guidance in your academic journey or an experienced professional wanting to give back to the community, Kocluk provides the perfect ecosystem for meaningful educational relationships.
 
